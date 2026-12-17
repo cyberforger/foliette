@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/schemas/
+*.log
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.md.review.json
+*.mdx.review.json
+*.markdown.review.json
+.DS_Store
+Thumbs.db
+.idea/
