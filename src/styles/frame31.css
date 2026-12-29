@@ -1,0 +1,463 @@
+.app {
+  --navigation: color-mix(in srgb, var(--shell) 96%, #525fa1);
+  --review-surface: color-mix(in srgb, var(--surface) 48%, var(--navigation));
+  --bar: 46px;
+  grid-template: var(--bar) minmax(0, 1fr) / var(--tree) var(--outline) minmax(
+      0,
+      1fr
+    );
+  background: var(--navigation);
+}
+.app:not(.focus) header {
+  padding-left: 0;
+  background: var(--surface);
+  box-shadow: inset 0 -1px var(--line);
+}
+.frame-start,
+.frame-start strong {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.frame-start {
+  padding: 0 8px;
+  height: 100%;
+}
+.frame-start strong {
+  display: none;
+  font-size: 15px;
+  gap: 8px;
+  color: var(--ink);
+  margin-right: auto;
+}
+.frame-start strong img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.app[data-rail="true"]:not(.focus) .frame-start {
+  width: max(var(--tree), var(--outline));
+  background: var(--navigation);
+  border-right: 1px solid var(--edge);
+  padding-left: 16px;
+}
+.app[data-rail="true"][data-files="true"]:not(.focus) .frame-start {
+  width: var(--tree);
+  padding-inline: 8px;
+}
+.app[data-rail="true"]:not(.focus) .frame-start strong {
+  display: flex;
+}
+.frame-start button[aria-pressed="true"] {
+  color: var(--accent);
+}
+header > i {
+  flex: 1 0 50px;
+}
+header .tabs {
+  padding: 3px;
+  margin-left: 10px;
+}
+header .doc-tab {
+  height: 32px;
+  font-size: 12.5px;
+}
+header .doc-tab:only-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 420px;
+  background: none;
+  box-shadow: none;
+}
+header .doc-tab small {
+  max-width: 35%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font: 400 12px var(--interface);
+}
+.doc-tab small:before {
+  content: attr(data-parent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doc-tab small:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  transform: rotate(45deg);
+  border-top: 1px solid;
+  border-right: 1px solid;
+  opacity: 0.55;
+  margin: 0 5px 0 9px;
+}
+#frame-review {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+#frame-review .review-switch {
+  position: static;
+  background: transparent;
+  min-width: 46px;
+  justify-content: center;
+}
+#frame-review .review-switch[aria-expanded="true"] {
+  color: var(--accent);
+}
+#frame-review .review-switch:hover {
+  background: var(--active);
+}
+.app:not(.focus) main {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  min-height: 0;
+}
+main > section[hidden] {
+  display: none;
+}
+.app > aside {
+  padding: 0 13px 10px;
+  scroll-padding-top: 48px;
+  overscroll-behavior: contain;
+  background: var(--navigation);
+  border-right: 1px solid var(--edge);
+}
+.app[data-files="true"] > aside,
+.app[data-files="true"] > aside + main {
+  border-radius: 0;
+  margin: 0;
+}
+.app[data-files="true"] > aside {
+  border-block: none;
+  background: var(--review-surface);
+}
+.app aside .outline h6 {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  height: 44px;
+  padding: 0 7px;
+  margin: 0;
+  z-index: 2;
+  background: var(--navigation);
+}
+.app[data-files="true"] aside .outline h6 {
+  background: var(--review-surface);
+}
+.outline h6 span {
+  margin-right: auto;
+}
+.app .outline-row.active {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  position: relative;
+  color: var(--accent);
+}
+.app .outline-row.active:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 2px;
+  height: 15px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.app .outline-row button:last-child {
+  flex: 1;
+}
+.app:not(.focus) main .review-panel:not(.docked) {
+  top: 0;
+}
+.app:not(.focus) main:has(.margin-view:not(.docked)) {
+  --pad: 0px;
+  --rail: clamp(270px, 23vw, 385px);
+}
+.app:not(.focus) main .margin-view {
+  background: var(--review-surface);
+  border-color: var(--edge);
+}
+.app:not(.focus) main .margin-view:not(.docked) {
+  padding-inline: clamp(12px, 1.15vw, 19px);
+}
+.app:not(.focus) main .margin-view:not(.docked) .review-title {
+  height: 46px;
+  flex-wrap: nowrap;
+  padding: 0;
+}
+.app:not(.focus) .margin-view .review-filter {
+  gap: 12px;
+  background: none;
+  padding: 0 2px 6px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--edge);
+}
+.app:not(.focus) .margin-view .review-filter button {
+  flex: none;
+  padding: 3px 2px;
+  background: none;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.app:not(.focus) .margin-view .review-filter button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.prose button[data-note-count] {
+  display: inline-flex;
+  vertical-align: middle;
+  padding: 4px 5px;
+  align-items: center;
+}
+.prose button[data-note-count]:after {
+  margin: 0;
+}
+@media (min-width: 1150px) {
+  .app:not(.focus):has(.margin-view:not(.docked)) header {
+    background: linear-gradient(
+      to left,
+      var(--review-surface) clamp(270px, 23vw, 385px),
+      var(--surface) 0
+    );
+  }
+  .app:not(.focus):has(.margin-view:not(.docked)) #frame-review {
+    width: calc(clamp(270px, 23vw, 385px) - 140px);
+    padding-left: 8px;
+  }
+}
+@media (max-width: 1149px) {
+  .app .files {
+    position: absolute;
+    grid-area: auto;
+    left: 0;
+    top: var(--bar);
+    bottom: 0;
+    z-index: 8;
+    width: min(75vw, var(--file-width));
+    background: var(--navigation);
+    border-radius: 0;
+    box-shadow: 3px 4px 18px #0002;
+  }
+  .app .files .splitter {
+    display: none;
+  }
+  .app:not(.focus) main:has(.margin-view:not(.docked)) {
+    --rail: clamp(264px, 29vw, 312px);
+  }
+  .app:not(.focus) .frame-start {
+    gap: 0;
+    padding: 0 4px;
+  }
+}
+@media (max-width: 889px) {
+  .app[data-drawer="true"]:not(.focus) {
+    grid-template-rows: var(--bar) minmax(0, 1fr) min(34dvh, 254px);
+  }
+  .app[data-drawer="true"] > aside {
+    grid-area: 3/1/4/-1;
+    position: static;
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--edge);
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 5vw;
+  }
+  .app[data-drawer="true"] main {
+    grid-area: 2/1/3/-1;
+  }
+  .app .outline h6 {
+    height: 36px;
+  }
+  header .doc-tab small {
+    display: none;
+  }
+  header .tabs {
+    margin-left: 2px;
+  }
+  header > i {
+    flex-basis: 32px;
+  }
+  header .frame-start button {
+    padding-inline: 5px;
+  }
+}
+/* useDock measures main after both left rails have taken their space. */
+.app:not(.focus) main:has(.docked) {
+  container: reading-pane / inline-size;
+}
+.app:not(.focus) main .docked:not(.folded) {
+  --dock-height: clamp(152px, 34dvh, 302px);
+}
+.app:not(.focus) main .docked:not(.folded):has(.composer) {
+  --dock-height: 48%;
+}
+@container reading-pane (width < 890px) {
+  .app:not(.focus) main .docked:not(.folded):not(:has(.composer)) {
+    overflow: hidden;
+    padding: 0 max(14px, calc((100% - 672px) / 2));
+  }
+  .app:not(.focus) main .docked:not(.folded):not(:has(.composer)) .review-list {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    padding: 0 4px 5px 0;
+  }
+  .app main .docked:not(.folded) .review-title {
+    height: 38px;
+    flex-wrap: nowrap;
+  }
+  .app main .docked:not(.folded) .dock-row {
+    left: max(14px, calc((100% - 672px) / 2));
+    height: 38px;
+  }
+  .app main .docked .dock-row button,
+  .app main .docked .comment-nav button {
+    height: 34px;
+    white-space: nowrap;
+  }
+  .app main .docked:not(.folded) .review-modes {
+    margin-left: 66px;
+    margin-right: 4px;
+    display: flex;
+    position: static;
+  }
+  .app main .docked:not(.folded) .review-filter {
+    position: absolute;
+    top: 5px;
+    left: calc(max(14px, (100% - 672px)/2) + 162px);
+    gap: 6px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .app main .docked .review-list:not(:has(.composer)) [data-card] {
+    display: grid;
+    grid-template-columns: 131px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 2px 8px;
+    padding: 7px 6px;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--edge);
+    font-size: 13.5px;
+    line-height: 20px;
+  }
+  .app main .docked .review-list [data-card] small {
+    padding: 0;
+    min-width: 0;
+    margin: 0;
+  }
+  .app main .docked .review-list [data-card] .source-quote {
+    margin: 0;
+    padding: 0 52px 0 0;
+    white-space: normal;
+    border: 0;
+    line-height: 20px;
+    font-size: 12.5px;
+  }
+  .app main .docked .review-list [data-card] .comment-body {
+    margin: 0;
+    grid-column: 2;
+    line-height: 20px;
+  }
+  .app main .docked .review-list [data-card] > .actions {
+    top: 5px;
+    right: 3px;
+  }
+  .app main .docked .review-list [data-card].selected {
+    box-shadow: inset 2px 0 var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  }
+  .scroll-cue {
+    position: absolute;
+    left: calc(max(14px, (100% - 672px)/2) + 308px);
+    top: 11px;
+    pointer-events: none;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+}
+@container reading-pane (width < 736px) {
+  .scroll-cue {
+    display: none;
+  }
+  .app main .docked:not(.folded) .review-filter {
+    position: static;
+    margin: 0;
+    padding: 0 0 2px;
+  }
+  .app:not(.focus) main .docked:not(.folded) {
+    --dock-height: clamp(174px, 39dvh, 290px);
+  }
+}
+@media (max-width: 620px) {
+  header i ~ button {
+    width: 28px;
+  }
+  header > i {
+    flex-basis: 26px;
+  }
+  header > .tabs .doc-tab {
+    padding: 0 4px;
+    gap: 4px;
+  }
+}
+@container reading-pane (max-width:620px) {
+  .app main .docked .comment-nav button {
+    font-size: 0;
+    min-width: 28px;
+  }
+}
+
+.app main .docked:not(.folded) .review-title {
+  column-gap: 6px;
+}
+.app main .docked .review-filter {
+  white-space: nowrap;
+}
+.app main .docked:has(.composer) .review-filter {
+  display: none;
+}
+.app main .docked:has(.composer) .review-modes {
+  margin-left: 0;
+}
+:lang(en) .scroll-cue {
+  display: none;
+}
+.app main .docked .review-list [data-card] > .actions {
+  margin: 0;
+}
+.app main .docked .review-list [data-card] > .comment-body {
+  line-height: 20px;
+}
+.app main .docked .review-list [data-card] small {
+  line-height: 20px;
+}
+.app main .docked .review-list [data-card] small strong {
+  margin-right: 0;
+}
+@container reading-pane (width < 890px) {
+  .app main .docked .review-filter > button {
+    font-size: 11.5px;
+    padding-inline: 1px;
+  }
+  .app main .docked .review-title .comment-nav button {
+    min-width: 0;
+  }
+  .app main .docked .comment-nav {
+    gap: 1px;
+  }
+  .app main .docked:not(.folded) .review-title .review-modes {
+    margin-left: 68px;
+  }
+}

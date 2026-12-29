@@ -1,0 +1,638 @@
+/* Interface only. Document typography and the reading surface inherit no changes. */
+.app {
+  --ui-label: 13px;
+  --ui-meta: 12px;
+  --ui-icon: 17px;
+  --ui-radius: 6px;
+  --ui-step: 4px;
+  --ui-weight: 550;
+  --ui-quiet: color-mix(in srgb, var(--ink) 69%, var(--surface));
+  --ui-muted: color-mix(in srgb, var(--ink) 61%, var(--surface));
+  --ui-hover: color-mix(in srgb, var(--ink) 7%, transparent);
+  --ui-tint: color-mix(in srgb, var(--accent) 11%, transparent);
+  --ui-key: #5750ae;
+  --ui-focus: #6155cb;
+  --ui-number: #5c54ba;
+  --ui-number-ink: white;
+}
+[data-theme="dark"] .app {
+  --ui-quiet: color-mix(in srgb, var(--ink) 74%, var(--surface));
+  --ui-muted: color-mix(in srgb, var(--ink) 66%, var(--surface));
+  --ui-key: #bebaff;
+  --ui-focus: #b3b0ff;
+  --ui-number: #bcb6ff;
+  --ui-number-ink: #211d45;
+  --ui-tint: color-mix(in srgb, var(--ui-key) 12%, transparent);
+}
+.app
+  :is(
+    header,
+    aside,
+    .files,
+    .settings,
+    .review-title,
+    .review-filter,
+    .dock-row,
+    .comment-menu,
+    .review-tools
+  ) {
+  font-size: var(--ui-label);
+  font-variant-numeric: tabular-nums;
+}
+.app
+  :is(
+    header,
+    aside,
+    .files,
+    .settings,
+    .review-panel,
+    .comment-menu,
+    .review-tools
+  )
+  button:not(.dot) {
+  border-radius: var(--ui-radius);
+}
+.app
+  :is(
+    header,
+    aside,
+    .files,
+    .settings,
+    .review-panel,
+    .comment-menu,
+    .review-tools
+  )
+  button:not(.dot, :disabled, [aria-disabled="true"]):hover {
+  background-color: var(--ui-hover);
+  color: var(--ink);
+}
+.app
+  :is(
+    header,
+    aside,
+    .settings,
+    .review-panel,
+    .files,
+    .review-tools,
+    .comment-menu
+  )
+  button:is(:disabled, [aria-disabled="true"]) {
+  cursor: default;
+  opacity: 0.45;
+}
+.app
+  :is(
+    header,
+    aside,
+    .files,
+    .settings,
+    .review-panel,
+    .comment-menu,
+    .review-tools
+  )
+  :is(button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+.app
+  :is(header, aside, .files, .settings, .review-panel, .review-tools)
+  button
+  svg {
+  width: var(--ui-icon);
+  height: var(--ui-icon);
+  stroke-width: 1.75;
+}
+.app header {
+  color: var(--ui-quiet);
+}
+.app header > button:not(i ~ button),
+.app .frame-start button,
+#frame-review .review-switch {
+  height: 32px;
+  justify-content: center;
+  gap: 6px;
+}
+.app header i ~ button:not(.dot) {
+  border-radius: 0;
+}
+.app header i ~ button svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.6;
+}
+.app header > button.close:not(:disabled, [aria-disabled="true"], .dot):hover {
+  background: #c42b1c;
+  color: white;
+}
+.app header .doc-tab {
+  font-size: var(--ui-label);
+  font-weight: 500;
+}
+.app header .doc-tab[aria-selected="true"] {
+  font-weight: var(--ui-weight);
+}
+.app header .doc-tab button {
+  height: 22px;
+  width: 22px;
+}
+.app header .doc-tab button svg {
+  width: 13px;
+  height: 13px;
+}
+.app header .doc-tab > svg {
+  width: 16px;
+  height: 16px;
+}
+.app
+  :is(
+    .frame-start button[aria-pressed="true"],
+    #frame-review .review-switch[aria-expanded="true"]
+  ) {
+  background: var(--ui-tint);
+  color: var(--ui-key);
+}
+.app .outline h6,
+.app .files-title {
+  color: var(--ui-quiet);
+  font-weight: var(--ui-weight);
+  font-size: var(--ui-label);
+}
+.app .outline-row {
+  color: var(--ui-quiet);
+  border-radius: var(--ui-radius);
+}
+.app .outline-row button {
+  height: 32px;
+}
+.app .outline-row button[aria-expanded] svg {
+  width: 14px;
+  height: 14px;
+}
+.app .outline-row.active,
+.app .files-list button.active,
+.app .settings .pref-nav button[aria-pressed="true"] {
+  color: var(--ui-key);
+  font-weight: var(--ui-weight);
+  background: var(--ui-tint);
+}
+.app .outline-row.active:before {
+  background: var(--ui-key);
+}
+.app .outline-row:not(.active):hover {
+  background: var(--ui-hover);
+}
+.app
+  .outline
+  .outline-row
+  button:last-child:not(.dot, :disabled, [aria-disabled="true"]):hover {
+  background: none;
+}
+.app :is(.tab-menu, .comment-menu, .files [role="menu"]) {
+  padding: 5px;
+  border-radius: 10px;
+  box-shadow:
+    0 8px 26px #11162c1c,
+    0 2px 5px #11162c0b;
+  max-width: calc(100vw - 16px);
+}
+.app .tab-menu {
+  top: 41px;
+  min-width: 200px;
+}
+.app :is(.tab-menu, .comment-menu, .files [role="menu"]) button {
+  padding: 7px 10px;
+  min-height: 33px;
+  gap: 12px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.app .tab-menu small {
+  font-size: var(--ui-meta);
+  color: var(--ui-muted);
+  white-space: nowrap;
+}
+.app .settings {
+  border-radius: 12px;
+}
+.app .settings .pref-nav button {
+  gap: 9px;
+  font-weight: 500;
+  padding: 9px;
+  color: var(--ui-quiet);
+}
+.app .settings :is(.pref-title, .pref-nav strong) {
+  font-size: 16px;
+  font-weight: 600;
+}
+.app .settings :is(input, select) {
+  border-radius: var(--ui-radius);
+}
+.app .settings :is(.pref-modes button, .css-pick) {
+  line-height: 1.4;
+  min-height: 34px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app .settings :is(.pref-nav, .pref-body) {
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.app .settings .keys {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.app .settings .keys kbd {
+  white-space: nowrap;
+}
+.app .review-panel .review-modes {
+  gap: 8px;
+}
+.app .review-panel .review-modes button {
+  font-size: var(--ui-label);
+  color: var(--ui-quiet);
+  font-weight: 500;
+  padding: 5px 11px;
+  min-height: 28px;
+}
+.app .review-panel .review-modes button[aria-pressed="true"] {
+  color: var(--ui-key);
+  font-weight: var(--ui-weight);
+  background: var(--ui-tint);
+  box-shadow: none;
+}
+.app main .review-panel .review-title {
+  font-weight: 500;
+}
+.app main .review-panel .comment-nav,
+.app main .review-panel .dock-row button {
+  color: var(--ui-quiet);
+  font-size: var(--ui-label);
+}
+.app main .review-panel .comment-nav span {
+  font-size: var(--ui-meta);
+  color: var(--ui-quiet);
+  font-weight: 500;
+}
+.app main .review-panel .review-controls {
+  color: var(--ui-quiet);
+}
+.app main .review-panel .review-controls button {
+  gap: 3px;
+  padding-inline: 5px;
+}
+.app main .review-panel .review-controls button svg {
+  width: 16px;
+  height: 16px;
+}
+.app:not(.focus) main .margin-view .review-filter button {
+  font-size: 12.5px;
+  color: var(--ui-quiet);
+  padding: 4px;
+  min-height: 26px;
+}
+.app:not(.focus) main .margin-view .review-filter button[aria-pressed="true"] {
+  color: var(--ui-key);
+  font-weight: var(--ui-weight);
+}
+.app main .margin-view .review-list [data-card] small {
+  font-size: var(--ui-meta);
+  color: var(--ui-muted);
+}
+.app main .margin-view .review-list [data-card] small strong {
+  font-size: var(--ui-label);
+  font-weight: var(--ui-weight);
+}
+.app main .margin-view .review-list [data-card] .review-number {
+  background: var(--ui-hover);
+  color: var(--ui-quiet);
+  border-radius: 5px;
+  font: 600 12px/20px var(--interface);
+  font-variant-numeric: tabular-nums;
+}
+.app main .margin-view .review-list [data-card].selected .review-number {
+  color: var(--ui-number-ink);
+  background: var(--ui-number);
+}
+.app .margin-view .review-list [data-card].selected small strong {
+  color: var(--ui-key);
+}
+.app main .margin-view .review-list [data-card] > .actions button svg {
+  width: 15px;
+  height: 15px;
+}
+.app main .margin-view .review-list [data-card] .source-quote {
+  color: var(--ui-muted);
+  border-color: var(--edge);
+}
+.app main .margin-view .review-list [data-card].selected .source-quote {
+  color: var(--ui-quiet);
+  border-color: var(--ui-key);
+}
+.app main .margin-view .review-list [data-card] .comment-body {
+  color: var(--ink);
+}
+.app main .margin-view .comment-nav button[aria-disabled="true"] {
+  opacity: 0.4;
+}
+@media (max-width: 889px) {
+  .app header .frame-start button,
+  .app header > button:not(i ~ button) {
+    padding-inline: 6px;
+  }
+}
+@container reading-pane (width < 890px) {
+  .app main .docked:not(.folded) .review-title .review-modes {
+    margin-left: 74px;
+  }
+  .app main .docked:not(.folded) .review-title {
+    height: 40px;
+  }
+  .app main .docked:not(.folded) .dock-row {
+    height: 40px;
+  }
+  .app main .docked:not(.folded) .review-filter {
+    gap: 4px;
+    left: calc(max(14px, (100% - 672px)/2) + 174px);
+    top: 7px;
+  }
+  .app main .docked .scroll-cue {
+    left: calc(max(14px, (100% - 672px)/2) + 344px);
+    font-size: 12px;
+    color: var(--ui-muted);
+  }
+  .app main .docked .review-list [data-card] .source-quote {
+    font-size: 13px;
+  }
+  .app main .docked .review-list [data-card].selected {
+    box-shadow: inset 2px 0 var(--ui-key);
+    background: var(--ui-tint);
+  }
+  .app main .docked .review-list [data-card] .comment-body {
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 735px) {
+  .app .settings .pref-layout {
+    grid-template-columns: 142px minmax(0, 1fr);
+  }
+  .app .settings .pref-nav {
+    padding: 14px 7px;
+  }
+  .app .settings .pref-body {
+    padding: 0 15px 12px;
+  }
+  .app .settings .pref-title {
+    margin-bottom: 10px;
+  }
+  .app .settings .pref-modes {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .app .settings .pref-modes button {
+    padding: 6px;
+    min-width: max-content;
+  }
+  .app .settings label {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-block: 6px;
+  }
+  .app .settings label span {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+@container reading-pane (width < 736px) {
+  .app main .docked .review-filter {
+    padding-bottom: 1px;
+  }
+  .app main .docked .review-title .comment-nav button {
+    font-size: 0;
+    min-width: 28px;
+  }
+}
+@media (max-width: 620px) {
+  .app header .frame-start button,
+  .app header > button:not(i ~ button) {
+    padding-inline: 4px;
+  }
+  .app header .doc-tab {
+    gap: 3px;
+  }
+  .app header .doc-tab button {
+    width: 18px;
+  }
+  .app header #frame-review .review-switch {
+    padding-inline: 4px;
+    min-width: 42px;
+  }
+  .app header .tabs {
+    padding-inline: 0;
+    margin: 0;
+  }
+}
+
+/* Let localized controls spend the available width before auxiliary text. */
+.app main .review-panel:not(.docked) .review-title {
+  gap: 2px;
+}
+.app .review-panel .source-group {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+.app .review-panel .source-group b {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app .review-panel .source-group span {
+  font-size: var(--ui-meta);
+}
+
+@container review (max-width:285px) {
+  .app main .review-panel:not(.docked):lang(en) .review-modes {
+    gap: 4px;
+  }
+  .app main .review-panel:not(.docked):lang(en) .review-modes button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .app main .review-panel:not(.docked) .review-controls,
+  .app main .review-panel:not(.docked) .comment-nav {
+    gap: 0;
+  }
+  .app main .review-panel:not(.docked) .review-controls button {
+    min-width: 22px;
+    padding-inline: 3px;
+  }
+  .app main .review-panel:not(.docked) .comment-nav span {
+    min-width: 41px;
+    font-size: 11.5px;
+  }
+  .app main .review-panel:not(.docked):lang(en) .source-group {
+    min-height: 44px;
+    align-content: center;
+  }
+  .app
+    main
+    .review-panel:not(.docked):lang(en)
+    .review-list
+    [data-card]:has(.source-group)
+    > .actions {
+    top: 61px;
+  }
+}
+@container reading-pane (736px <= width < 890px) {
+  .app main .docked:not(.folded):lang(en) .review-filter {
+    left: calc(max(14px, (100% - 672px)/2) + 247px);
+  }
+}
+@container reading-pane (width < 736px) {
+  .app main .docked .review-list:not(:has(.composer)) [data-card] {
+    padding-block: 5px;
+  }
+  .app:not(.focus) main .margin-view.docked .review-filter button {
+    min-height: 24px;
+    padding-block: 2px;
+  }
+  .app main .docked .review-filter {
+    gap: 8px;
+  }
+  .app main .docked:not(.folded) .review-title {
+    height: 36px;
+  }
+  .app main .docked:not(.folded) .dock-row {
+    height: 36px;
+  }
+}
+.app header .tabs .doc-tab small {
+  flex-shrink: 2;
+}
+.app header .tabs .doc-tab {
+  overflow: hidden;
+}
+.app header .tabs .doc-tab > span {
+  flex: 1 1 auto;
+}
+.app .tab-menu {
+  max-width: calc(100vw - 16px);
+}
+.app .frame-start strong {
+  min-width: 0;
+}
+.app main .docked .review-list [data-card] small {
+  gap: 7px;
+}
+.app main .margin-view .review-list [data-card] .source-quote {
+  color: color-mix(in srgb, var(--ink) 68%, var(--surface));
+}
+.app main .margin-view .review-list [data-card].selected .source-quote {
+  color: color-mix(in srgb, var(--ink) 80%, var(--surface));
+}
+/* Secondary navigation acknowledges state without competing with the marked text. */
+.app #frame-review .review-switch[aria-expanded="true"] {
+  background: var(--ui-hover);
+  color: var(--ink);
+}
+.app .review-panel .review-modes button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--ui-hover);
+}
+.app:not(.focus) main .margin-view .review-filter button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.app .margin-view .source-group {
+  color: var(--ui-quiet);
+}
+.app main .margin-view .review-title .review-controls button:focus-visible {
+  outline-color: var(--ui-focus);
+}
+.app main .margin-view .review-list [data-card] .actions button:focus-visible {
+  outline-offset: -2px;
+}
+.app .settings .pref-nav button[aria-pressed="true"] {
+  color: var(--ui-key);
+}
+.app :is(.tab-menu, .pref-nav) button {
+  padding-block: calc(2 * var(--ui-step));
+}
+
+/* Align wide highlight filter hairline with comment filter bar. */
+.app:not(.focus) main .margin-view:not(.docked) .excerpt-filter {
+  padding: 0 2px 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--edge);
+  gap: 5px;
+}
+.app:not(.focus) main .margin-view:not(.docked) .excerpt-filter button:first-child {
+  font-size: 12.5px;
+  color: var(--ui-quiet);
+  padding: 4px;
+  min-height: 26px;
+}
+.app:not(.focus) main .margin-view:not(.docked) .excerpt-filter button[aria-pressed="true"]:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.app main .margin-view .review-list [data-card][data-lost] .quote {
+  border-left-style: dashed;
+}
+
+/* Keep the excerpt tools in the same dock, clear of the mode and close buttons. */
+.app main .docked:not(.folded) .excerpt-filter {
+  position: absolute;
+  right: calc(max(14px, (100% - 672px)/2) + 48px);
+  top: 0;
+  height: 40px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  gap: 5px;
+}
+.app main .docked .review-list.excerpts [data-card] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 7px 6px;
+  border-radius: 0;
+}
+.app main .docked .review-list.excerpts [data-card] > :is(small, .quote) {
+  grid-column: 1;
+}
+.app main .margin-view.docked .review-list.excerpts [data-card] > .actions {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  position: static;
+  opacity: 0;
+  pointer-events: none;
+}
+.app main .margin-view.docked .review-list.excerpts [data-card] > .actions button:last-child {
+  margin-left: 4px;
+}
+.app main .margin-view.docked .review-list.excerpts [data-card]:is(:hover, :focus-within, .selected) > .actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .app main .margin-view.docked .review-list.excerpts [data-card] > .actions {
+    opacity: 0.78;
+    pointer-events: auto;
+  }
+}
+.app main .margin-view .review-list.excerpts [data-card] .quote {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.app main .margin-view .review-list.excerpts [data-card] .quote:hover {
+  background-color: transparent;
+}
+@container reading-pane (width < 736px) {
+  .app main .docked:not(.folded) .excerpt-filter {
+    height: 36px;
+  }
+}

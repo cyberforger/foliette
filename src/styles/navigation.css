@@ -1,0 +1,79 @@
+.outline h6 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.outline h6 button {
+  width: 25px;
+  height: 24px;
+  padding: 5px;
+}
+.outline-row {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.outline-row:hover {
+  background: #00000006;
+}
+.outline-row.active {
+  background: var(--active);
+  color: var(--ink);
+  font-weight: 550;
+}
+.outline-row button {
+  color: inherit;
+  padding: 4px;
+  justify-content: flex-start;
+}
+.outline-row button:last-child:hover {
+  background: transparent;
+}
+.outline-row button[aria-expanded],
+.outline-row i {
+  width: 20px;
+  height: 22px;
+  flex: none;
+  color: var(--muted);
+}
+.outline-row button[aria-expanded] svg {
+  width: 12px;
+  height: 12px;
+}
+.outline-row [aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+header button:disabled {
+  opacity: 0.34;
+  cursor: default;
+  background: none;
+}
+.link-preview {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  width: 324px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: 0 4px 22px #1518201a;
+  padding: 13px 16px;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.link-preview b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.link-preview div {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}

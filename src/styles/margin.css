@@ -1,0 +1,435 @@
+/* The text stream stays unchanged: pin numbers are generated, never text nodes. */
+.prose .anchor-pins {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+  margin-inline: 2px;
+  height: 19px;
+  white-space: nowrap;
+  user-select: none;
+  border-radius: 6px;
+}
+.anchor-pins:has(button + button) {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  max-width: 100%;
+  flex-wrap: wrap;
+  height: auto !important;
+}
+.prose .anchor-pins button {
+  font: 600 12px var(--interface);
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+  height: 24px;
+  min-width: 20px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--accent);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.prose .anchor-pins:has(button + button) button {
+  min-width: 28px;
+  height: 26px;
+}
+.anchor-pins button:before {
+  content: attr(data-pin);
+}
+.prose .anchor-pins button:is(:hover, .linked) {
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+}
+.prose .anchor-pins button[aria-pressed="true"],
+.margin-view .selected .review-number {
+  background: var(--ui-number, #6057b2);
+  color: var(--ui-number-ink, white);
+}
+.prose .anchor-pins button:focus-visible,
+.margin-view :is(button, .comment-body):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.prose ::highlight(linked-comment) {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  text-decoration: underline var(--accent) 1.5px;
+}
+.prose:has(.anchor-pins) ::highlight(comment) {
+  text-decoration: none;
+}
+main:has(.margin-view) {
+  --rail: clamp(270px, 22vw, 324px);
+  --pad: max(
+    0px,
+    (
+        100% - var(--rail) -
+          var(--margin-measure, calc(42 * var(--reading-size))) - 136px
+      )/2
+  );
+}
+main:has(.margin-view:not(.docked)) article {
+  margin-inline: var(--pad) calc(var(--rail) + var(--pad));
+  padding-inline: clamp(22px, 3vw, 54px);
+}
+main .review-panel.margin-view {
+  inset: 41px var(--pad) 0 auto;
+  width: var(--rail);
+  max-height: none;
+  border: 0;
+  border-left: 1px solid var(--line);
+  box-shadow: none;
+  background: var(--surface);
+  border-radius: 0;
+  padding-inline: 12px;
+  overflow: hidden;
+}
+main .margin-view .review-list {
+  padding: 1px 4px 12px;
+  scrollbar-gutter: stable;
+}
+.margin-view .review-list [data-card] {
+  margin: 0;
+  padding: 11px 12px;
+  line-height: 1.6;
+  color: var(--text);
+  font-size: 14px;
+}
+.margin-view .review-list:not(.excerpts) [data-card].selected {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, var(--line));
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.margin-view .review-list [data-card] small,
+.source-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.margin-view .review-list small strong,
+.source-group b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.margin-view small time {
+  font-size: 12px;
+  color: var(--muted);
+}
+.review-number {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 6px;
+  min-width: 22px;
+  padding: 0 3px;
+  background: var(--shell);
+  color: var(--muted);
+  font: 600 12px/20px var(--interface);
+}
+.margin-view .linked:not(.selected) .review-number,
+.margin-view [data-group] .review-number {
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  color: var(--accent);
+}
+.source-group {
+  font-size: 12px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 8px;
+  margin-bottom: 8px;
+}
+.source-group svg {
+  width: 14px;
+  flex: none;
+}
+.source-group span {
+  margin-left: auto;
+}
+.source-quote,
+.short-source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.52;
+  color: var(--muted);
+  border-left: 2px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  padding-left: 8px;
+}
+.source-quote {
+  margin-top: 8px;
+}
+.short-source {
+  display: none;
+}
+.selected .source-quote {
+  white-space: pre-wrap;
+  color: var(--text);
+  border-color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.margin-view:not(.docked) [data-group]:not(.selected) :is(time, .source-quote) {
+  display: none;
+}
+.margin-view:not(.docked) [data-group]:not(.selected) .short-source {
+  display: block;
+  flex: 1;
+}
+.margin-view:not(.docked) [data-group]:not(.selected) small strong {
+  max-width: 40%;
+  flex: none;
+}
+.margin-view:not(.docked) [data-group]:not(.selected) {
+  padding-block: 7px;
+}
+.margin-view .review-list [data-card]:has(.source-group) > .actions {
+  top: 41px;
+}
+.margin-view .comment-nav span {
+  white-space: nowrap;
+  font-size: 12px;
+  min-width: 42px;
+}
+.margin-view .comment-nav button {
+  min-height: 30px;
+  min-width: 28px;
+  justify-content: center;
+}
+.margin-view .comment-nav button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+  background: none;
+}
+.margin-view .review-title {
+  padding-inline: 0;
+  gap: 1px;
+}
+.margin-view .review-modes {
+  gap: 8px;
+}
+/* Keep both labels and the navigation intact as the rail contracts.
+   At unusually large text sizes the controls wrap together. */
+@container review (width < 290px) {
+  .margin-view:not(.docked) .review-title {
+    margin-inline: -6px;
+  }
+  .margin-view:not(.docked) .review-controls button {
+    min-width: 24px;
+    padding-inline: 4px;
+  }
+  .margin-view:not(.docked) .comment-nav {
+    gap: 0;
+  }
+}
+main:has(.margin-view.docked) {
+  --dock-height: min(242px, 48%);
+  --rail: 100%;
+}
+main:has(.margin-view.folded) {
+  --dock-height: 48px;
+}
+main:has(.margin-view.docked) article {
+  margin: 0;
+  min-height: 0;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+main .review-panel.margin-view.docked {
+  position: relative;
+  order: 2;
+  flex: 0 0 var(--dock-height);
+  min-height: 0;
+  inset: auto;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 0 10px;
+  background: var(--subtle);
+}
+.docked .review-title {
+  height: 44px;
+  flex: none;
+  padding: 0 !important;
+}
+.docked .review-list [data-card]:not([data-current]),
+.docked:has(.composer) [data-card],
+.folded > :not(.dock-row) {
+  display: none;
+}
+main .docked .review-list [data-card][data-current] {
+  margin: 0;
+  padding: 6px 9px;
+  box-shadow: none;
+  background: none;
+}
+.docked .review-list .source-quote {
+  margin-top: 4px;
+  white-space: normal;
+}
+.docked .review-filter {
+  padding: 2px;
+  margin: 0 0 4px;
+}
+.docked .review-list .composer {
+  max-height: none;
+}
+.dock-row {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  flex: none;
+  gap: 6px;
+}
+.docked:not(.folded) .dock-row {
+  position: absolute;
+  left: 10px;
+  top: 0;
+}
+.docked .dock-row + .review-title .review-modes {
+  display: none;
+}
+.dock-row button,
+.docked .comment-nav button {
+  height: 44px;
+  gap: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.dock-row button svg,
+.docked .comment-nav button svg {
+  width: 14px;
+  height: 14px;
+}
+.docked .comment-nav button svg {
+  transform: rotate(-90deg);
+}
+.back-source {
+  flex: 1;
+  min-width: 0;
+  color: var(--accent) !important;
+}
+.back-source b {
+  flex: none;
+}
+.back-source span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 6px;
+  flex: 1;
+  text-align: left;
+  color: var(--muted);
+}
+@container review (min-width: 480px) {
+  .docked .dock-row + .review-title .review-modes {
+    display: flex;
+    margin-left: 82px;
+  }
+}
+@media (max-height: 570px) {
+  main .review-panel.margin-view.docked:not(.folded) {
+    overflow: auto;
+  }
+  .docked .review-list {
+    flex: none;
+  }
+}
+@media print {
+  .anchor-pins {
+    display: none !important;
+  }
+}
+
+main .docked .review-list {
+  scrollbar-gutter: auto;
+}
+main .docked .comment-nav span {
+  min-width: 46px;
+}
+main .margin-view .review-list .selected {
+  margin-bottom: 0;
+}
+main .docked.folded {
+  overflow: hidden;
+}
+main .docked .review-title {
+  justify-content: flex-end;
+}
+main .docked .review-title .review-modes {
+  margin-right: auto;
+}
+main .margin-view .review-list {
+  overscroll-behavior: contain;
+}
+main .margin-view .review-list .comment-body {
+  overflow-wrap: anywhere;
+}
+main .margin-view .review-list [data-card].linked:not(.selected) {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+main .margin-view .review-list [data-card].selected .review-number {
+  background: #6057b2;
+  color: white;
+}
+main .docked .review-list .selected .source-quote {
+  max-height: none;
+  overflow: visible;
+}
+main .margin-view .review-list .review-number {
+  font-variant-numeric: tabular-nums;
+}
+.prose [data-note-count]:after {
+  content: attr(data-note-count);
+  font: 500 12px var(--interface);
+  margin-left: 10px;
+  vertical-align: middle;
+  color: var(--accent);
+  letter-spacing: 0;
+}
+@container review (width < 480px) {
+  main .docked:not(.folded) .dock-row + .review-title .review-modes {
+    display: flex;
+    position: absolute;
+    left: 7px;
+    top: 46px;
+    height: 30px;
+  }
+  main .docked:not(.folded) .dock-row ~ .review-filter {
+    margin-left: 148px;
+  }
+  main .docked:not(.folded) .review-filter button {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+  main .docked .review-modes button {
+    font-size: 12px;
+  }
+  main .docked .comment-nav button {
+    padding-inline: 6px;
+  }
+}
+
+.prose:has(.anchor-pins)
+  :is(code, pre, a, summary, math, .katex)::highlight(comment),
+.prose:has(.anchor-pins)
+  :is(code, pre, a, summary, math, .katex)
+  ::highlight(comment) {
+  text-decoration: underline #b4944b 1.5px;
+}
+main .margin-view .comment-nav button[aria-disabled="true"]:focus-visible {
+  opacity: 1;
+  color: var(--muted);
+  background: var(--subtle);
+}
+main .review-panel.margin-view.docked:has(.composer) {
+  overflow: auto;
+}
+.docked:has(.composer) .review-list {
+  flex: none;
+}
+main .margin-view .comment-nav span {
+  font-variant-numeric: tabular-nums;
+}
+main .docked .review-title .comment-nav button {
+  min-width: 55px;
+}

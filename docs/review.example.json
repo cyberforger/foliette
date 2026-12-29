@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "sample-0",
+      "kind": "comment",
+      "createdAt": "2026-12-18T13:00:00Z",
+      "updatedAt": "2026-12-18T13:00:00Z",
+      "anchor": {
+        "exact": "北堤的记录纸 到 NP-07",
+        "line": 255,
+        "prefix": " A[北堤] --> B[南湾] ``` 批注练习 第一站 · 北堤 本轮观测已完成。北堤的记录纸上有一处水渍，正好落在时间栏旁边。 请选中 ",
+        "suffix": " 这段横跨多种格式的文字，再添加一条批注。试着切换深色模式，看看高亮是否遮住了原文。 第二站 · 南湾 本轮观测已完成。南湾的第二次读数尚未上传。 ",
+        "start": 2899,
+        "end": 2913,
+        "headingPath": [
+          "雾港夜航 · 灯塔观测手册",
+          "批注练习",
+          "第一站 · 北堤"
+        ]
+      },
+      "body": "请核对纸面记录 📝\n补充时间。",
+      "resolved": false
+    },
+    {
+      "id": "sample-1",
+      "kind": "highlight",
+      "createdAt": "2026-12-18T13:00:00Z",
+      "updatedAt": "2026-12-18T13:00:00Z",
+      "anchor": {
+        "exact": "NP-07",
+        "line": 255,
+        "prefix": "请选中 北堤的记录纸 到 ",
+        "suffix": " 这段横跨多种格式的文字，再添加一条批注。试着切换深色模式，看看高亮是否遮住了原文。 第二站 · 南湾 本轮观测已完成。南湾的第二次读数尚未上传。 ",
+        "start": 2908,
+        "end": 2913,
+        "headingPath": [
+          "雾港夜航 · 灯塔观测手册",
+          "批注练习",
+          "第一站 · 北堤"
+        ]
+      },
+      "color": "green"
+    },
+    {
+      "id": "sample-2",
+      "kind": "comment",
+      "createdAt": "2026-12-18T13:00:00Z",
+      "updatedAt": "2026-12-18T13:00:00Z",
+      "anchor": {
+        "exact": "本轮观测已完成。南湾的第二次读数尚未上传。",
+        "prefix": "",
+        "suffix": "",
+        "start": 0,
+        "end": 21,
+        "headingPath": []
+      },
+      "author": "Lin",
+      "resolved": true,
+      "body": "已复核。"
+    },
+    {
+      "id": "sample-3",
+      "kind": "comment",
+      "createdAt": "2026-12-18T13:00:00Z",
+      "updatedAt": "2026-12-18T13:00:00Z",
+      "anchor": {
+        "exact": "已移除的旧版观测表",
+        "prefix": "",
+        "suffix": "",
+        "start": 0,
+        "end": 9,
+        "headingPath": []
+      },
+      "resolved": false,
+      "body": "这段移到哪里了？"
+    }
+  ]
+}

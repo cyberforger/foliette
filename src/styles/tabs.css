@@ -1,0 +1,347 @@
+header {
+  min-width: 0;
+  position: relative;
+}
+header > i {
+  min-width: 15px;
+}
+header > button {
+  flex: none;
+}
+.tabs,
+.doc-tab,
+.home-actions,
+.brand,
+.recent,
+.home-head {
+  display: flex;
+  align-items: center;
+}
+.tabs {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 3px;
+  margin-left: 8px;
+  padding: 4px;
+}
+.doc-tab {
+  height: 28px;
+  gap: 7px;
+  border-radius: 7px;
+  padding: 0 5px 0 10px;
+  font-size: 12px;
+  flex: 0 1 165px;
+  min-width: 96px;
+  max-width: 195px;
+  touch-action: none;
+  cursor: default;
+}
+.doc-tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 550;
+  box-shadow:
+    0 1px 4px #0000000d,
+    0 0 0 1px #00000006;
+}
+.doc-tab:hover:not([aria-selected="true"]) {
+  background: #00000007;
+}
+.doc-tab[aria-selected="true"] > svg {
+  color: var(--accent);
+}
+.doc-tab span,
+.recent small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.doc-tab span {
+  flex: 1;
+}
+.doc-tab.preview span {
+  font-style: italic;
+}
+.doc-tab button {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  padding: 3px;
+  justify-content: center;
+}
+.doc-tab button svg {
+  width: 12px;
+  color: var(--muted);
+}
+.doc-tab button b {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tab-menu,
+.finder {
+  position: fixed;
+  z-index: 18;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px #1518201a;
+}
+.tab-menu {
+  top: 36px;
+  padding: 5px;
+  min-width: 194px;
+}
+.tab-menu button,
+.home-head {
+  width: 100%;
+  justify-content: space-between;
+}
+.tab-menu hr.menu-sep {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 4px 6px;
+}
+.tab-menu small,
+.recent small,
+.home-head,
+.home-head button {
+  color: var(--muted);
+  font-size: 12px;
+}
+.home {
+  margin: clamp(16px, 10vh, 100px) auto 20px;
+  max-width: 92%;
+  width: 504px;
+  overflow: auto;
+  padding: 12px;
+  scrollbar-width: thin;
+}
+.home:not(:has(.recent)) {
+  margin: auto;
+  padding-bottom: clamp(20px, 10vh, 96px);
+}
+.brand {
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 650;
+  gap: 12px;
+  justify-content: center;
+}
+.home-caption {
+  text-align: center;
+  color: var(--muted);
+  margin: 12px 0 24px;
+}
+.home-actions {
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 26px;
+}
+.home-actions button {
+  border: 1px solid var(--edge);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+.home-actions svg,
+.recent svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.65;
+  flex: none;
+}
+.home-actions button:first-child {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: transparent;
+}
+.home-actions button:first-child:hover {
+  background: color-mix(in srgb, var(--accent) 43%, var(--ink));
+}
+.home .recent {
+  min-height: 52px;
+  border-radius: var(--radius-md);
+}
+.home .recent:hover {
+  background: var(--subtle);
+}
+.home .recent button:first-child:hover {
+  background: transparent;
+}
+.home .recent button:first-child svg {
+  color: var(--accent);
+}
+.home .recent button:first-child span {
+  min-width: 0;
+}
+.home .recent small {
+  margin-top: 4px;
+}
+.home .recent [aria-pressed="true"] {
+  color: var(--accent);
+}
+@media (max-height: 560px) {
+  .home {
+    margin-top: 10px;
+  }
+  .home .brand {
+    font-size: 24px;
+  }
+  .home .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .home-caption {
+    margin: 6px 0 14px;
+  }
+  .home-actions {
+    margin-bottom: 14px;
+  }
+}
+.home-head {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.recent button:first-child {
+  flex: 1;
+  text-align: left;
+  gap: 12px;
+}
+.recent small {
+  display: block;
+  margin-top: 2px;
+}
+.recent button:not(:first-child) {
+  color: var(--muted);
+  opacity: 0;
+}
+.recent:hover button,
+.recent button[aria-pressed="true"],
+.recent:focus-within button {
+  opacity: 1;
+}
+.recent .missing {
+  opacity: 0.5;
+}
+@media (max-width: 850px) {
+  header {
+    padding-left: 4px;
+    gap: 0;
+  }
+  header > button {
+    padding-inline: 5px;
+  }
+  header i ~ button {
+    width: 32px;
+  }
+  .tabs {
+    margin: 0;
+  }
+  .doc-tab {
+    flex-basis: 120px;
+  }
+}
+
+.finder {
+  top: 12vh;
+  width: min(540px, 90vw);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px;
+}
+.finder.text {
+  left: auto;
+  right: 24px;
+  top: 84px;
+  transform: none;
+  width: min(410px, 90vw);
+}
+.find-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 3px 2px 8px;
+  color: var(--muted);
+}
+.find-bar :is(input, textarea) {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  padding: 6px;
+}
+.find-bar textarea {
+  resize: none;
+  line-height: 1.45;
+  scrollbar-width: thin;
+}
+.find-bar button {
+  padding: 5px;
+  height: 26px;
+  font-size: 12px;
+}
+.find-bar small {
+  margin-right: 5px;
+  white-space: nowrap;
+}
+.find-bar button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--ink);
+}
+.find-bar button[title="全字匹配"] {
+  text-decoration: underline;
+}
+.hit-list {
+  max-height: 58vh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.hit-list p,
+.hit-list strong {
+  display: block;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.hit {
+  width: 100%;
+  text-align: left;
+}
+.hit small {
+  color: var(--muted);
+  min-width: 3ch;
+}
+.hit.active {
+  background: var(--active);
+}
+.hit mark.find-hit {
+  background: #ffe29a;
+  color: #282218;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+[data-theme="dark"] .hit mark.find-hit {
+  background: #6b5320;
+  color: #fff0c2;
+}
+::highlight(matches) {
+  background: #ffe29a;
+  color: #282218;
+}
+::highlight(match-current) {
+  background: #fbaf58;
+  color: #23180a;
+}
+.search-target {
+  outline: 2px solid #efb34288;
+  outline-offset: 3px;
+}

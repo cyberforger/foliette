@@ -1,0 +1,659 @@
+article {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dcdce1 transparent;
+  flex: 1;
+  padding: 0 clamp(22px, 4vw, 68px);
+  overscroll-behavior: contain;
+  container-type: inline-size;
+}
+.prose {
+  margin: auto;
+  padding: 34px 0 35vh;
+  font: var(--reading-size)/var(--line-height, 1.8) var(--reading);
+  padding-inline: max(0px, (100% - var(--measure)) / 2);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  isolation: isolate;
+  contain: paint;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 1.45em 0 0.55em;
+  /* Keep the landing inset inside the 1.45em gap, even for small headings. */
+  scroll-margin-top: min(28px, 1.2em);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h1 {
+  font-size: 1.9em;
+}
+.prose h2 {
+  font-size: 1.32em;
+}
+.prose h3 {
+  font-size: 1.1em;
+}
+.prose :is(h4, h5, h6) {
+  font-size: 1em;
+}
+.prose p {
+  margin: 0 0 var(--paragraph, 0.95em);
+}
+.prose :is(ul, ol) {
+  margin: 0.5em 0 1em;
+}
+.prose li.task-list-item {
+  list-style: none;
+}
+.task-list-item input {
+  margin: 0 0.55em 0 -1.5em;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.11em;
+  accent-color: var(--accent);
+}
+/* Keep the heading landing inset smaller than its preceding space, including
+   consecutive headings. Use the actual reading column, not window width. */
+.prose > :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.008em;
+  margin-block: 1.55em 0.48em;
+  scroll-margin-top: min(26px, 1.15em);
+  text-wrap: balance;
+}
+.prose > h1 {
+  font-size: 1.82em;
+  line-height: 1.32;
+  letter-spacing: -0.022em;
+  margin-bottom: 0.62em;
+}
+.prose > h2 {
+  font-size: 1.38em;
+  padding-bottom: 0.34em;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.72em;
+}
+.prose > hr + h2 {
+  border-bottom: 0;
+  margin-top: 1.22em;
+  padding-bottom: 0;
+}
+.prose > h3 {
+  font-size: 1.17em;
+  margin-top: 1.42em;
+}
+.prose > h4 {
+  font-size: 1.065em;
+}
+.prose > h5 {
+  letter-spacing: 0;
+}
+.prose > h6 {
+  color: var(--text);
+  font-size: 0.95em;
+  letter-spacing: 0.016em;
+}
+.prose > :is(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+  /* Keep the following heading outside the 52px outline tracking zone. */
+  margin-top: max(21px, 1em);
+  scroll-margin-top: clamp(17px, 0.8em, 24px);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > p {
+  text-wrap: pretty;
+  line-break: strict;
+}
+.prose :is(p, li) > code {
+  font-size: 0.92em;
+  line-height: 1.26;
+  padding: 0.1em 0.29em;
+  vertical-align: baseline;
+}
+.prose :is(ul, ol) {
+  padding-inline-start: 1.58em;
+}
+.prose li::marker {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.prose li {
+  margin-block: 0.28em;
+}
+.prose li :is(ul, ol) {
+  margin-block: 0.22em 0.38em;
+}
+.prose .task-list-item > input[type="checkbox"] {
+  font-size: inherit;
+  margin: 0 0.5em 0 -1.5em;
+  vertical-align: -0.13em;
+}
+@container (max-width: 34rem) {
+  .prose {
+    padding-top: 22px;
+  }
+  .prose > h1:first-child {
+    scroll-margin-top: 22px;
+  }
+  .prose > h1 {
+    margin-bottom: 0.48em;
+    font-size: 1.64em;
+  }
+  .prose > h2 {
+    font-size: 1.29em;
+  }
+  .prose > h3 {
+    font-size: 1.12em;
+    margin-bottom: 0.4em;
+  }
+  .prose :is(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+}
+
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-color: #c8caea;
+  cursor: pointer;
+}
+.prose a:hover {
+  text-decoration: underline;
+}
+.prose mark {
+  background: #fff0b9;
+  color: inherit;
+  border-bottom: 1px solid #efcd6e;
+}
+.prose del {
+  color: var(--muted);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+}
+.prose blockquote,
+.markdown-alert {
+  border-left: 3px solid #d8d9e0;
+  padding: 1px 0 1px 16px;
+  margin: 1.25em 0;
+  color: var(--muted);
+}
+.prose blockquote p:last-child,
+.markdown-alert p:last-child {
+  margin: 0;
+}
+.markdown-alert {
+  border-color: var(--accent);
+}
+.markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.markdown-alert-icon {
+  width: 16px;
+  height: 16px;
+}
+.markside-localized-label span {
+  display: none;
+}
+.markside-localized-label:before {
+  content: attr(data-markside-label);
+}
+.prose summary {
+  cursor: pointer;
+  font-weight: 550;
+  margin-bottom: 0.6em;
+}
+.prose details {
+  margin: 1em 0;
+}
+.table-scroll,
+.katex-display {
+  overflow: auto hidden;
+  max-width: 100%;
+  margin: 18px 0;
+  scrollbar-width: thin;
+}
+.prose .table-scroll {
+  margin-block: 1.12em;
+  scrollbar-width: auto;
+  scrollbar-color: var(--muted) var(--subtle);
+  /* Local covers move with the table, revealing an edge only where
+     more columns remain. No overlay above selectable text. */
+  --hint: color-mix(in srgb, var(--ink) 12%, transparent);
+  background:
+    linear-gradient(var(--surface), var(--surface)) left / 14px 100% local,
+    linear-gradient(var(--surface), var(--surface)) right / 14px 100% local,
+    linear-gradient(to right, var(--hint), transparent) left / 10px 100% scroll,
+    linear-gradient(to left, var(--hint), transparent) right / 10px 100% scroll;
+  background-repeat: no-repeat;
+}
+@supports (animation-timeline: scroll(nearest inline)) {
+  .prose .table-scroll[tabindex]::after {
+    content: "";
+    display: block;
+    position: sticky;
+    left: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(var(--muted), var(--muted)) no-repeat;
+    background-size: var(--table-view, 0%) 100%;
+    animation: table-position linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+  @keyframes table-position {
+    to {
+      background-position: 100% 0;
+    }
+  }
+}
+.prose .table-scroll:focus-visible {
+  outline: 2px solid var(--ui-focus, var(--accent));
+  /* The reading column clips paint at the viewport edges on narrow screens. */
+  outline-offset: -2px;
+}
+.table-scroll > table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925em;
+  line-height: max(1.4, calc(var(--line-height, 1.8) - 0.25));
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.table-scroll :is(td, th) {
+  padding: 0.42em 0.86em;
+  border-bottom: 1px solid var(--line);
+}
+.table-scroll th {
+  font-weight: 600;
+  color: var(--ink);
+}
+.table-scroll th:not([align]) {
+  text-align: start;
+}
+.table-scroll thead {
+  border-block: 1px solid color-mix(in srgb, var(--ink) 26%, var(--surface));
+}
+.table-scroll caption:not([align]) {
+  text-align: start;
+  color: var(--muted);
+  margin-bottom: 0.55em;
+}
+.table-scroll .table-compact {
+  white-space: nowrap;
+}
+.table-scroll .table-long {
+  min-width: min(16em, 59cqi);
+  overflow-wrap: anywhere;
+}
+.table-scroll .table-long:has(> code:only-child) {
+  text-wrap: balance;
+}
+.table-scroll tbody tr:hover > td {
+  background-color: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+@container (max-width: 34rem) {
+  .table-scroll :is(td, th) {
+    padding-inline: 0.58em;
+  }
+}
+.prose :is(code, kbd, pre) {
+  background: var(--subtle);
+  font: 0.9em/1.65 var(--mono);
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+}
+.prose pre {
+  padding: 14px 17px;
+  overflow: auto;
+  font-size: 13.5px;
+  border-radius: 8px;
+  white-space: pre;
+}
+.prose pre code {
+  padding: 0;
+  font: inherit;
+  background: none;
+}
+.code-block {
+  --code-inset: clamp(14px, 1em, 22px);
+  --code-rule: color-mix(in srgb, var(--ink) 10%, transparent);
+  --code-label: color-mix(in srgb, var(--ink) 70%, var(--surface));
+  background: color-mix(in srgb, var(--ink) 3.8%, var(--surface));
+  min-width: 0;
+  margin-block: 1.15em;
+  text-align: left;
+  letter-spacing: normal;
+  border-radius: 9px;
+}
+.code-block-header {
+  padding: 7px 9px 0 var(--code-inset);
+  user-select: none;
+  gap: 8px;
+  font: 550 12px/1.4 var(--interface);
+  color: var(--code-label);
+}
+.code-block-lang {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.code-block-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  color: var(--code-label);
+}
+.code-block-actions button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 5px;
+  color: inherit;
+}
+.code-block-actions svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.75;
+}
+.code-block-actions button:hover,
+.code-block .expand-code:hover {
+  background: var(--ui-hover);
+  color: var(--ink);
+}
+.code-block-actions button[aria-pressed="true"],
+.code-block-actions button.copied {
+  color: var(--ui-key);
+  background: var(--ui-tint);
+}
+.code-block :is(button, pre):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+.code-block-wrapped pre:not(.shiki) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code-block-actions button:disabled {
+  color: var(--muted);
+  opacity: 0.65;
+  background: transparent;
+}
+.code-block pre {
+  margin: 0;
+  background: transparent !important;
+  padding: 6px var(--code-inset) 1em;
+  font-size: max(13px, 0.875em);
+  line-height: 1.6;
+  font-variant-ligatures: none;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+/* Reserve the gutter on every visual row, outside the inline wrap algorithm. */
+.code-block.numbered pre.shiki code > .line {
+  position: relative;
+  padding-left: calc(var(--line-number-width, 2.5ch) + 1.5ch);
+}
+.code-block.numbered pre.shiki code > .line::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--line-number-width, 2.5ch);
+  white-space: nowrap;
+  text-align: right;
+  user-select: none;
+  pointer-events: none;
+  color: var(--muted);
+}
+.code-block .expand-code {
+  font: 12px var(--interface);
+  width: 100%;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px var(--code-inset);
+  border-top: 1px solid var(--code-rule);
+  border-radius: 0 0 9px 9px;
+  color: var(--code-label);
+}
+[data-theme="dark"] .code-block {
+  background: color-mix(in srgb, var(--surface) 80%, black);
+  box-shadow: inset 0 0 0 1px var(--code-rule);
+}
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.code-block .line-toggle {
+  font: 14px var(--mono);
+}
+.code-block pre.shiki code {
+  counter-reset: line;
+  white-space: normal;
+  display: block;
+}
+.code-block pre.shiki code > .line {
+  white-space: pre;
+  display: block;
+  min-height: 1lh;
+}
+.code-block.code-block-wrapped pre.shiki code > .line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code-block.code-short pre.shiki code > .line:nth-child(n + 16),
+.code-block pre.shiki code > .line:last-child:not(:first-child):is(
+    :empty,
+    :has(> span:only-child:empty)
+  ) {
+  display: none;
+}
+.code-block .shiki span[style] {
+  color: color-mix(in srgb, var(--shiki-light) 82%, var(--ink));
+}
+[data-theme="dark"] .code-block .shiki span[style] {
+  color: color-mix(in srgb, var(--shiki-dark) 77%, var(--ink)) !important;
+}
+.prose img,
+.prose svg {
+  max-width: 100%;
+}
+.prose img,
+.diagram svg {
+  height: auto;
+  object-fit: contain;
+}
+.diagram {
+  margin: 24px auto;
+  text-align: center;
+}
+.diagram svg {
+  max-height: 65vh;
+}
+.prose .katex {
+  font-size: 1.1em;
+}
+.katex-display {
+  padding: 6px 0;
+}
+.prose .footnotes {
+  font-size: 0.9em;
+}
+.prose :is(video, canvas, iframe) {
+  max-width: 100%;
+}
+.prose .quantity {
+  white-space: nowrap;
+}
+
+/* Only top-level diagrams may reach into the reading margins. */
+.prose > .diagram {
+  margin-inline: min(0px, 50% - 50cqi);
+}
+.diagram > svg {
+  display: block;
+  margin-inline: auto;
+}
+
+/* Keep 16px labels near reading size. Only the figure may scroll sideways. */
+.prose .mermaid-chart {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.mermaid-chart > svg.pele {
+  min-width: var(--chart-min);
+  max-height: none;
+}
+:is(.mermaid-chart, .chart-stage) > svg.pele {
+  --pele-bg: var(--surface);
+  --pele-fg: var(--ink);
+  --pele-muted: var(--muted);
+  --pele-line: #60616b;
+  --pele-surface: var(--subtle);
+  --pele-surface-alt: var(--active);
+  --pele-border: #888893;
+  --pele-accent: var(--accent);
+  --pele-decision: #eeedfc;
+  --pele-radius: 6px;
+}
+:is(.mermaid-chart, .chart-stage) > svg.pele-pie {
+  /* Pele uses the canvas color for percentages and repeats after eight slices. */
+  --pele-series-1: var(--accent);
+  --pele-series-2: #24786e;
+  --pele-series-3: #a04f72;
+  --pele-series-4: #876224;
+  --pele-series-5: #7550a1;
+  --pele-series-6: #346e91;
+  --pele-series-7: #a14f3e;
+  --pele-series-8: #60636e;
+}
+[data-theme="dark"] :is(.mermaid-chart, .chart-stage) > svg.pele {
+  --pele-line: #bcbec9;
+  --pele-border: #80818e;
+  --pele-decision: #343653;
+  background: var(--pele-bg);
+}
+[data-theme="dark"] :is(.mermaid-chart, .chart-stage) > svg.pele-pie {
+  --pele-series-2: #76cabb;
+  --pele-series-3: #efa3c1;
+  --pele-series-4: #e8bf79;
+  --pele-series-5: #c6a2ef;
+  --pele-series-6: #80c0e6;
+  --pele-series-7: #eea18c;
+  --pele-series-8: #b7b9c6;
+}
+.prose :is(img.zoomable, figure.diagram[role="button"]):focus-visible,
+.chart-controls button:focus-visible {
+  outline: 2px solid var(--ui-focus, var(--accent));
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .prose :is(img.zoomable, figure.diagram[role="button"]):hover {
+    outline: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+    outline-offset: -1px;
+  }
+}
+.chart-controls button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--active);
+}
+.chart-controls button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.prose figure.diagram[role="button"] svg {
+  cursor: zoom-in;
+}
+.chart-view {
+  border: 0;
+  margin: auto;
+  padding: 0;
+  width: calc(100vw - 32px);
+  height: calc(100dvh - 32px);
+  max-width: none;
+  max-height: none;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 40px #1112;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.chart-view::backdrop {
+  background: #17191f55;
+}
+.chart-stage {
+  position: relative;
+  height: calc(100% - 50px);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.chart-stage:active {
+  cursor: grabbing;
+}
+.chart-stage > :is(svg, img) {
+  position: absolute;
+  pointer-events: none;
+}
+.chart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  height: 50px;
+}
+.chart-controls span {
+  font-variant-numeric: tabular-nums;
+  min-width: 46px;
+  text-align: center;
+  color: var(--muted);
+}
+.chart-controls button:is(:first-child, :nth-child(3), :last-child) {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.prose img {
+  max-height: 65vh;
+}
+.prose img.zoomable {
+  cursor: zoom-in;
+}
+.prose p > img.zoomable:only-child {
+  display: block;
+  margin-inline: auto;
+}
+.chart-controls {
+  justify-content: safe center;
+  overflow-x: auto;
+}
+.chart-controls button {
+  flex: none;
+}
+@media (max-width: 680px) {
+  .chart-controls button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+}

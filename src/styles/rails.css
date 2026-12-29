@@ -1,0 +1,184 @@
+/* Files describe the workspace. The outline belongs to the reading surface. */
+.app .files {
+  padding: 0 8px 12px;
+  background: var(--navigation);
+  border-right: 1px solid var(--edge);
+}
+.app .files-title,
+.app aside .outline h6 {
+  height: 46px;
+  flex: none;
+  color: var(--ink);
+}
+.app .files-title button:first-child {
+  gap: 7px;
+  justify-content: flex-start;
+  font-weight: var(--ui-weight);
+}
+.app .files-title button:not(:first-child),
+.app aside h6 button {
+  color: var(--ui-muted);
+  width: 28px;
+  flex: none;
+}
+.app .files label {
+  margin: 1px 3px 12px;
+  padding: 6px 9px;
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+  border: 1px solid var(--edge);
+  border-radius: var(--ui-radius);
+}
+.app .files input {
+  font-size: var(--ui-label);
+}
+.app .files input::placeholder {
+  color: var(--ui-muted);
+}
+.app .files-list {
+  overscroll-behavior: contain;
+  scroll-padding: 5px 0;
+}
+.app .files-list button {
+  min-height: 31px;
+  font-size: var(--ui-label);
+  gap: 4px;
+  padding-block: 5px;
+  padding-right: 5px;
+  color: var(--ui-quiet);
+  border-radius: var(--ui-radius);
+}
+.app .files-list button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app .files-list button svg {
+  color: var(--ui-muted);
+  stroke-width: 1.65;
+  width: 15px;
+  height: 15px;
+}
+.app .files-list button > :first-child {
+  width: 12px;
+}
+.app .files-list button[data-ancestor],
+.app .files-list button[aria-expanded="true"] {
+  color: var(--ink);
+}
+.app .files-list button[data-ancestor] svg:nth-child(2) {
+  color: var(--ui-key);
+}
+.app .files-list button.active {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  font-weight: var(--ui-weight);
+}
+.app .files-list button.active svg {
+  color: var(--ui-key);
+}
+.app .files-list button[data-preview] span {
+  font-style: italic;
+}
+.app .files-list button[data-preview]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border: 1px solid var(--ui-key);
+  border-radius: 50%;
+  margin-left: auto;
+}
+.app .files-list button:not(.active):hover {
+  color: var(--ink);
+  background: var(--ui-hover);
+}
+.app > aside[hidden] {
+  display: none;
+}
+.app[data-files] > aside {
+  padding-inline: 12px;
+  background: var(--surface);
+  border-right: 1px solid color-mix(in srgb, var(--edge) 62%, transparent);
+}
+.app[data-files] aside .outline h6 {
+  background: var(--surface);
+  margin: 0;
+  height: 46px;
+  padding-inline: 8px 2px;
+}
+.app .outline-row {
+  font-size: var(--ui-label);
+  line-height: 1.45;
+  position: relative;
+}
+.app .outline-row button {
+  height: 30px;
+}
+.app .outline-row button:last-child {
+  padding-inline: 3px 6px;
+}
+.app .outline-row button[aria-expanded],
+.app .outline-row i {
+  width: 17px;
+  padding-inline: 1px;
+  color: var(--ui-muted);
+}
+.app .outline-row[data-level="1"],
+.app .outline-row[data-level="2"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.app .outline-row[data-level="2"] {
+  margin-top: 6px;
+}
+.app .outline-row[data-parent] {
+  color: var(--ink);
+  font-weight: var(--ui-weight);
+}
+.app .outline .outline-row.active {
+  background: transparent;
+  color: var(--ui-key);
+  font-weight: 600;
+}
+.app .outline .outline-row.active:before {
+  height: 16px;
+  left: 0;
+  pointer-events: none;
+}
+.app .outline .outline-row:has(button:focus-visible) {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+.app .outline .outline-row button:last-child:focus-visible {
+  outline: none;
+}
+.app .outline-row:not(.active):hover {
+  color: var(--ink);
+}
+@media (max-width: 889px) {
+  .app[data-files] aside .outline h6 {
+    height: 36px;
+  }
+  .app[data-files] > aside {
+    border-right: none;
+    border-top: 1px solid var(--edge);
+  }
+  .app .outline-row[data-level="2"] {
+    margin-top: 2px;
+  }
+}
+
+.app .files-list,
+.app > aside {
+  scrollbar-color: color-mix(in srgb, var(--ink) 21%, transparent) transparent;
+}
+.app .outline-row[data-level="1"] {
+  padding-left: 4px !important;
+}
+.app .files-list button > i {
+  width: 9px;
+}
+.app .files-list button.active:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}

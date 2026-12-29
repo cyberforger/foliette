@@ -1,0 +1,26 @@
+{
+  "build": {
+    "features": [
+      "installed"
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "windows-shell.nsh",
+        "languages": [
+          "English",
+          "SimpChinese"
+        ]
+      }
+    },
+    "resources": {
+      "target/distribution/THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    }
+  }
+}

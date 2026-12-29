@@ -1,0 +1,507 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "margin-0",
+      "createdAt": "2026-12-21T11:32:00Z",
+      "updatedAt": "2026-12-21T11:32:00Z",
+      "anchor": {
+        "start": 62,
+        "end": 76,
+        "exact": "先消失的是岸线，最后才是灯光",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "comment",
+      "body": "保留这句，和南湾的灯影呼应。",
+      "author": "林岚",
+      "resolved": false
+    },
+    {
+      "id": "margin-1",
+      "createdAt": "2026-12-21T11:43:00Z",
+      "updatedAt": "2026-12-21T11:43:00Z",
+      "anchor": {
+        "start": 128,
+        "end": 139,
+        "exact": "潮水刚刚漫过第三层石阶",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "comment",
+      "body": "这一刻的潮位有记录吗？最好和复测时用同一个参照点。",
+      "author": "陈予",
+      "resolved": false
+    },
+    {
+      "id": "margin-2",
+      "createdAt": "2026-12-21T11:46:00Z",
+      "updatedAt": "2026-12-21T11:46:00Z",
+      "anchor": {
+        "start": 134,
+        "end": 139,
+        "exact": "第三层石阶",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "comment",
+      "body": "从靠近海面的一侧开始数。",
+      "author": "林岚",
+      "resolved": false
+    },
+    {
+      "id": "margin-3",
+      "createdAt": "2026-12-21T11:52:00Z",
+      "updatedAt": "2026-12-21T11:52:00Z",
+      "anchor": {
+        "start": 152,
+        "end": 184,
+        "exact": "隔着玻璃数远处的白光。连续三次短闪之后，是一段几乎察觉不到的停顿",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "comment",
+      "body": "这里的停顿大约有几秒？",
+      "author": "陈予",
+      "resolved": false
+    },
+    {
+      "id": "margin-4",
+      "createdAt": "2026-12-21T12:18:00Z",
+      "updatedAt": "2026-12-21T12:18:00Z",
+      "anchor": {
+        "start": 333,
+        "end": 355,
+        "exact": "码头尽头的灯映在水里，像一根被缓慢拉长的金线",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "comment",
+      "body": "这一段可以和北堤的观测放在一起对读。",
+      "author": "林岚",
+      "resolved": false
+    },
+    {
+      "id": "margin-5",
+      "createdAt": "2026-12-21T13:35:00Z",
+      "updatedAt": "2026-12-21T13:35:00Z",
+      "anchor": {
+        "start": 468,
+        "end": 475,
+        "exact": "0.45 km",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "comment",
+      "body": "核对过了，1.65 − 1.20 = 0.45。",
+      "author": "陈予",
+      "resolved": false
+    },
+    {
+      "id": "margin-6",
+      "createdAt": "2026-12-21T13:50:00Z",
+      "updatedAt": "2026-12-21T13:50:00Z",
+      "anchor": {
+        "start": 534,
+        "end": 548,
+        "exact": "蓝色封面的手册放在第二个抽屉",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "comment",
+      "body": "已交给下一班。",
+      "author": "林岚",
+      "resolved": false
+    },
+    {
+      "id": "margin-7",
+      "createdAt": "2026-12-21T13:50:00Z",
+      "updatedAt": "2026-12-21T13:50:00Z",
+      "anchor": {
+        "start": 134,
+        "end": 139,
+        "exact": "第三层石阶",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "highlight",
+      "color": "yellow"
+    },
+    {
+      "id": "margin-8",
+      "createdAt": "2026-12-21T13:50:00Z",
+      "updatedAt": "2026-12-21T13:50:00Z",
+      "anchor": {
+        "start": 202,
+        "end": 211,
+        "exact": "等下一轮闪光再确认",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "highlight",
+      "color": "green"
+    },
+    {
+      "id": "margin-9",
+      "createdAt": "2026-12-21T13:50:00Z",
+      "updatedAt": "2026-12-21T13:50:00Z",
+      "anchor": {
+        "start": 363,
+        "end": 368,
+        "exact": "航道转弯处",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "highlight",
+      "color": "blue"
+    },
+    {
+      "id": "margin-10",
+      "createdAt": "2026-12-21T13:50:00Z",
+      "updatedAt": "2026-12-21T13:50:00Z",
+      "anchor": {
+        "start": 468,
+        "end": 475,
+        "exact": "0.45 km",
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      },
+      "kind": "highlight",
+      "color": "purple"
+    },
+    {
+      "id": "margin-11",
+      "createdAt": "2026-12-22T22:35:00Z",
+      "updatedAt": "2026-12-22T22:35:00Z",
+      "kind": "comment",
+      "body": "移交清单里还有一把备用钥匙。",
+      "author": "陈予",
+      "resolved": false,
+      "anchor": {
+        "exact": "铜钥匙",
+        "start": 663,
+        "end": 666,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-12",
+      "createdAt": "2026-12-22T22:40:00Z",
+      "updatedAt": "2026-12-22T22:40:00Z",
+      "kind": "comment",
+      "body": "对应图纸上的 C3，已经核过。",
+      "author": "方远",
+      "resolved": false,
+      "anchor": {
+        "exact": "第三根缆桩",
+        "start": 711,
+        "end": 716,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-13",
+      "createdAt": "2026-12-22T22:45:00Z",
+      "updatedAt": "2026-12-22T22:45:00Z",
+      "kind": "comment",
+      "body": "确认从港内往外数。",
+      "author": "林岚",
+      "resolved": false,
+      "anchor": {
+        "exact": "雾里的第二盏引航灯",
+        "start": 773,
+        "end": 782,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-14",
+      "createdAt": "2026-12-22T22:50:00Z",
+      "updatedAt": "2026-12-22T22:50:00Z",
+      "kind": "comment",
+      "body": "灯号是 E02，建议补在图上。",
+      "author": "陈予",
+      "resolved": false,
+      "anchor": {
+        "exact": "第二盏引航灯",
+        "start": 776,
+        "end": 782,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-15",
+      "createdAt": "2026-12-22T22:55:00Z",
+      "updatedAt": "2026-12-22T22:55:00Z",
+      "kind": "comment",
+      "body": "这段保留，能解释为什么要换观察点。",
+      "author": "方远",
+      "resolved": false,
+      "anchor": {
+        "exact": "沿着潮湿的石墙往东走了十几步，直到防波堤外的灯影和岸上的塔灯再次分开",
+        "start": 794,
+        "end": 828,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-16",
+      "createdAt": "2026-12-22T23:00:00Z",
+      "updatedAt": "2026-12-22T23:00:00Z",
+      "kind": "comment",
+      "body": "从熄灭到复亮计时。",
+      "author": "林岚",
+      "resolved": false,
+      "anchor": {
+        "exact": "四十七秒",
+        "start": 834,
+        "end": 838,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-17",
+      "createdAt": "2026-12-22T23:05:00Z",
+      "updatedAt": "2026-12-22T23:05:00Z",
+      "kind": "comment",
+      "body": "录音里也能听到。",
+      "author": "陈予",
+      "resolved": false,
+      "anchor": {
+        "exact": "两声短笛",
+        "start": 847,
+        "end": 851,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-18",
+      "createdAt": "2026-12-22T23:10:00Z",
+      "updatedAt": "2026-12-22T23:10:00Z",
+      "kind": "comment",
+      "body": "用照片比一下零点读数。",
+      "author": "方远",
+      "resolved": false,
+      "anchor": {
+        "exact": "潮尺上的水痕",
+        "start": 972,
+        "end": 978,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-19",
+      "createdAt": "2026-12-22T23:15:00Z",
+      "updatedAt": "2026-12-22T23:15:00Z",
+      "kind": "comment",
+      "body": "记录的是阵风还是平均风速？",
+      "author": "林岚",
+      "resolved": false,
+      "anchor": {
+        "exact": "沿岸风力",
+        "start": 1030,
+        "end": 1034,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-20",
+      "createdAt": "2026-12-22T23:20:00Z",
+      "updatedAt": "2026-12-22T23:20:00Z",
+      "kind": "comment",
+      "body": "和航班表的时间相差五分钟。",
+      "author": "陈予",
+      "resolved": false,
+      "anchor": {
+        "exact": "第一班渡轮",
+        "start": 1056,
+        "end": 1061,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-21",
+      "createdAt": "2026-12-22T23:25:00Z",
+      "updatedAt": "2026-12-22T23:25:00Z",
+      "kind": "comment",
+      "body": "这里是外侧航道。",
+      "author": "方远",
+      "resolved": false,
+      "anchor": {
+        "exact": "浮标外",
+        "start": 1068,
+        "end": 1071,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-22",
+      "createdAt": "2026-12-22T23:30:00Z",
+      "updatedAt": "2026-12-22T23:30:00Z",
+      "kind": "comment",
+      "body": "这句和最初的岸线呼应。",
+      "author": "林岚",
+      "resolved": false,
+      "anchor": {
+        "exact": "一串金色的窗灯",
+        "start": 1079,
+        "end": 1086,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-23",
+      "createdAt": "2026-12-22T23:35:00Z",
+      "updatedAt": "2026-12-22T23:35:00Z",
+      "kind": "comment",
+      "body": "这里可以附那张侧光照片。",
+      "author": "陈予",
+      "resolved": false,
+      "anchor": {
+        "exact": "铁栏杆上的水珠",
+        "start": 1169,
+        "end": 1176,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-24",
+      "createdAt": "2026-12-22T23:40:00Z",
+      "updatedAt": "2026-12-22T23:40:00Z",
+      "kind": "comment",
+      "body": "已归还器材室。",
+      "author": "方远",
+      "resolved": false,
+      "anchor": {
+        "exact": "备用罗盘",
+        "start": 1202,
+        "end": 1206,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-25",
+      "createdAt": "2026-12-22T23:45:00Z",
+      "updatedAt": "2026-12-22T23:45:00Z",
+      "kind": "comment",
+      "body": "最低潮位需要查潮汐表。",
+      "author": "林岚",
+      "resolved": false,
+      "anchor": {
+        "exact": "潮水退到最低处",
+        "start": 1277,
+        "end": 1284,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-26",
+      "createdAt": "2026-12-22T23:50:00Z",
+      "updatedAt": "2026-12-22T23:50:00Z",
+      "kind": "comment",
+      "body": "用来标注低潮时的参照物。",
+      "author": "陈予",
+      "resolved": false,
+      "anchor": {
+        "exact": "青黑色的礁石",
+        "start": 1289,
+        "end": 1295,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-27",
+      "createdAt": "2026-12-22T23:55:00Z",
+      "updatedAt": "2026-12-22T23:55:00Z",
+      "kind": "comment",
+      "body": "保留这一处停顿。",
+      "author": "方远",
+      "resolved": false,
+      "anchor": {
+        "exact": "刚刚露面的星",
+        "start": 1309,
+        "end": 1315,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-28",
+      "createdAt": "2026-12-22T00:00:00Z",
+      "updatedAt": "2026-12-22T00:00:00Z",
+      "kind": "comment",
+      "body": "和开篇的顺序刚好相反。",
+      "author": "林岚",
+      "resolved": false,
+      "anchor": {
+        "exact": "岸线重新出现",
+        "start": 1385,
+        "end": 1391,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    },
+    {
+      "id": "margin-29",
+      "createdAt": "2026-12-22T00:05:00Z",
+      "updatedAt": "2026-12-22T00:05:00Z",
+      "kind": "comment",
+      "body": "这一段适合作为整篇的收尾。",
+      "author": "陈予",
+      "resolved": false,
+      "anchor": {
+        "exact": "最后一束灯光掠过窗台，落在写满整夜观测数据的那张纸上",
+        "start": 1424,
+        "end": 1450,
+        "prefix": "",
+        "suffix": "",
+        "headingPath": []
+      }
+    }
+  ]
+}

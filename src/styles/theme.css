@@ -1,0 +1,105 @@
+/* Surface roles, motion tokens and reduced-motion guards shared across Foliette. */
+:root {
+  color-scheme: light;
+  --shell: #f4f4f5;
+  --surface: #fff;
+  --ink: #212227;
+  --text: #38393e;
+  --muted: #676973;
+  --line: #ebebee;
+  --edge: #e4e4e7;
+  --active: #e6e6ea;
+  --accent: #535db9;
+  --subtle: #f7f7f9;
+  --scroll-thumb: #858ba455;
+  --lift: 0 1px 3px #1620440a, 0 8px 28px #16204414;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --motion-fast: 115ms;
+  --motion-panel: 175ms;
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --reading-size: 16px;
+  --measure: 42em;
+}
+:root[data-theme="dark"] {
+  --scroll-thumb: #abb0c954;
+  --lift: 0 1px 3px #0002, 0 10px 32px #0004;
+}
+:where(.app, dialog) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+:where(.app, dialog) :where(button, .doc-tab, .outline-row) {
+  transition:
+    background-color var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0s;
+    --motion-panel: 0s;
+  }
+  .app *,
+  dialog,
+  dialog * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep the document stationary. Only newly visible transient chrome moves. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes foliette-rise {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @keyframes foliette-appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes foliette-reveal {
+    from {
+      opacity: 0;
+      translate: -5px 0;
+    }
+  }
+  .settings[open],
+  .finder,
+  .app .tab-menu,
+  .files [role="menu"],
+  .app .link-preview,
+  .app .review-tools,
+  .app .comment-menu {
+    animation: foliette-rise var(--motion-fast) var(--ease);
+  }
+  .settings[open]::backdrop,
+  .settings .pref-body,
+  dialog.chart-view[open],
+  .app .review-panel:not(.docked) {
+    animation: foliette-appear var(--motion-panel) var(--ease);
+  }
+  .app > aside,
+  .app .files {
+    animation: foliette-reveal var(--motion-panel) var(--ease);
+  }
+  @media (max-width: 889px) {
+    .app > aside {
+      animation-name: foliette-rise;
+    }
+  }
+  .outline-row [aria-expanded] svg {
+    transition: transform var(--motion-panel) var(--ease);
+  }
+  .recent button,
+  .doc-tab button,
+  .review-list [data-card] > .actions {
+    transition:
+      opacity var(--motion-fast) var(--ease),
+      background-color var(--motion-fast) var(--ease);
+  }
+}

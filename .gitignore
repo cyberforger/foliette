@@ -14,3 +14,11 @@ src-tauri/gen/schemas/
 .DS_Store
 Thumbs.db
 .idea/
+*.pfx
+*.p12
+*.key.pub
+__pycache__/
+# Local manual test files (kept on disk, excluded from distribution).
+/tests/fixtures/验收 异常样本.md
+/tests/fixtures/empty-test.md
+/tests/fixtures/test-image.svg

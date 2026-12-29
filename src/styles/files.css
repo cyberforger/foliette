@@ -1,0 +1,175 @@
+.files {
+  grid-area: 2/1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 7px 9px;
+  position: relative;
+  color: var(--muted);
+  user-select: none;
+}
+.files svg,
+.files i {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.65;
+  flex: none;
+}
+.files-title,
+.files label {
+  display: flex;
+  align-items: center;
+}
+.files-title button {
+  padding: 6px;
+}
+.files-title button:first-child {
+  flex: 1;
+  color: var(--ink);
+  font-weight: 600;
+}
+.files-title button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.files label {
+  background: #00000008;
+  border-radius: 6px;
+  margin: 9px 3px 11px;
+  padding: 6px 8px;
+  gap: 6px;
+}
+.files input {
+  background: transparent;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+  font: 12px var(--interface);
+  color: var(--ink);
+  border: none;
+}
+.files label:focus-within {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.files-list {
+  overflow: auto;
+  scrollbar-width: thin;
+  flex: 1;
+}
+.files-list button,
+.files [role="menu"] button {
+  width: 100%;
+  gap: 6px;
+  min-height: 30px;
+  text-align: left;
+}
+.files-list button {
+  color: var(--text);
+  font-size: 12.5px;
+}
+.files-list button:focus-visible {
+  outline: 2px solid var(--ui-focus, var(--accent));
+  outline-offset: -2px;
+}
+.files-list .file-read-error button {
+  justify-content: center;
+  color: var(--accent);
+}
+.files-list button svg {
+  color: var(--muted);
+}
+.files-list button > :first-child {
+  width: 11px;
+}
+.files-list button.active {
+  background: var(--active);
+  color: var(--ink);
+  font-weight: 550;
+}
+.files-list .active svg {
+  color: var(--accent);
+}
+.files-list small {
+  display: block;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.files-list p {
+  font-size: 12px;
+  text-align: center;
+}
+.files [role="menu"] {
+  position: fixed;
+  z-index: 12;
+  background: var(--surface);
+  box-shadow: 0 4px 20px #0002;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 4px;
+  color: var(--ink);
+}
+.splitter {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 3;
+}
+.splitter:hover {
+  background: linear-gradient(
+    to right,
+    transparent 3px,
+    var(--edge) 3px 4px,
+    transparent 4px
+  );
+}
+.app[data-files="true"] aside {
+  background: var(--surface);
+  margin-bottom: 7px;
+  border-radius: 10px 0 0 10px;
+  border: 1px solid var(--edge);
+  border-right: none;
+}
+.app[data-files="true"] aside h6 {
+  margin-top: 1px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+.app[data-files="true"] aside + main {
+  border-left-color: var(--line);
+  border-radius: 0 10px 10px 0;
+}
+@media (max-width: 1060px) {
+  .files {
+    position: absolute;
+    top: 40px;
+    bottom: 7px;
+    left: 6px;
+    width: min(var(--file-width), 75vw);
+    background: var(--shell);
+    box-shadow: 2px 5px 17px #0002;
+    z-index: 6;
+    border-radius: 9px;
+    grid-area: auto;
+  }
+  .app[data-files="true"] aside + main {
+    border-radius: 10px;
+  }
+}
+
+.welcome button.choose-folder {
+  margin-top: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+.welcome button.choose-folder:hover {
+  background: var(--subtle);
+}
+header button[aria-pressed="true"] {
+  color: var(--ink);
+}

@@ -1,0 +1,156 @@
+.app .tab-strip {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-inline: 6px;
+  container-type: inline-size;
+}
+.app .tab-strip:has(.doc-tab:only-child) {
+  container-type: normal;
+}
+.app header .tab-strip .tabs {
+  height: 100%;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  flex: auto;
+}
+.app header .tab-strip .doc-tab {
+  position: relative;
+  min-width: 0;
+  flex: 0 0 var(--tab-size);
+  max-width: none;
+  gap: 6px;
+  border-radius: 0;
+  padding: 0 7px 0 12px;
+  height: 100%;
+  scroll-snap-align: start;
+  background: none;
+  box-shadow: none;
+  color: var(--ui-muted);
+  font-size: 13px;
+}
+.app header .tab-strip .doc-tab:only-child {
+  flex: 0 1 auto;
+  max-width: 420px;
+}
+.app header .tab-strip .doc-tab:only-child span {
+  flex: auto;
+}
+.app header .tab-strip .doc-tab em {
+  display: none;
+}
+.app header .tab-strip .doc-tab[aria-selected="true"] {
+  color: var(--ink);
+}
+.app header .tab-strip .doc-tab:not(:only-child)[aria-selected="true"] {
+  background: linear-gradient(transparent, var(--ui-tint));
+}
+.app .doc-tab:not(:only-child)[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background: var(--ui-key);
+}
+.app .doc-tab:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 15px;
+  width: 1px;
+  background: var(--edge);
+}
+.app header .tab-strip .doc-tab[aria-selected="false"]:hover {
+  background: var(--ui-tint);
+  color: var(--ink);
+}
+.app .doc-tab:not(:only-child) > svg:first-child:not(.lucide-pin) {
+  display: none;
+}
+.app header .tab-strip .doc-tab small.qualifier {
+  display: flex;
+  max-width: 44%;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+.app .doc-tab small.qualifier::after {
+  margin: 0 2px 0 3px;
+}
+.app .doc-tab button:not(:has(b)) {
+  opacity: 0;
+}
+.app .doc-tab:is(:hover, :focus-within, [aria-selected="true"]) button {
+  opacity: 1;
+}
+.app header .tab-strip .tabs-more {
+  flex: 0 0 26px;
+  justify-content: center;
+  padding: 0;
+  height: 30px;
+}
+.app .open-tabs {
+  width: 300px;
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+  top: 42px;
+}
+.app .open-tabs button {
+  gap: 8px;
+  text-align: left;
+  min-height: 34px;
+}
+.app .open-tabs button[aria-current="true"] {
+  background: var(--ui-tint);
+  color: var(--ui-key);
+}
+.app .open-tabs span {
+  flex: 1;
+  white-space: normal;
+  line-height: 1.45;
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+}
+.app .open-tabs small {
+  max-width: 40%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+@media (max-width: 670px) {
+  .app header .tab-strip {
+    margin-inline: 0;
+  }
+  .app header .tab-strip .doc-tab {
+    padding: 0 3px 0 6px;
+    gap: 4px;
+  }
+  .app header > button:not(i ~ button),
+  .app header .frame-start button {
+    padding-inline: 3px;
+  }
+  .app header .frame-start {
+    padding-inline: 3px;
+  }
+}
+
+.app header .tab-strip .doc-tab:has(.qualifier) {
+  padding-inline: 5px 2px;
+  gap: 2px;
+}
+.app .doc-tab:has(.qualifier) .lucide-pin {
+  width: 13px;
+}
+.app header .tab-strip .doc-tab small:not(.qualifier) {
+  max-width: 45%;
+}
+@media (max-width: 670px) {
+  .app header > i {
+    min-width: 32px;
+  }
+}

@@ -1,0 +1,72 @@
+name: Windows candidates
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: Release notes
+        type: string
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 65
+    env:
+      FOLIETTE_UPDATE_PUBLIC_KEY: ${{ vars.FOLIETTE_UPDATE_PUBLIC_KEY }}
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: python -m pip install playwright
+      - run: npm run build
+      - run: python -X utf8 tests/reader.py
+      - run: python -X utf8 tests/layouts.py
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --locked --features installed
+      - run: cargo build --manifest-path src-tauri/Cargo.toml --locked --features custom-protocol,rehearsal
+      - name: Test local updater with ephemeral key
+        shell: pwsh
+        run: |
+          $env:FOLIETTE_TEST_EXE=(Resolve-Path src-tauri/target/debug/foliette.exe).Path
+          python -X utf8 tests/update_windows.py
+      - run: python -X utf8 scripts/audit.py
+      - name: Portable build
+        run: cargo build --release --locked --manifest-path src-tauri/Cargo.toml --features custom-protocol
+      - name: Isolate portable binary
+        shell: pwsh
+        run: |
+          New-Item -Type Directory src-tauri/target/portable
+          Copy-Item src-tauri/target/release/foliette.exe src-tauri/target/portable/
+          if (Test-Path src-tauri/target/release/WebView2Loader.dll) { Copy-Item src-tauri/target/release/WebView2Loader.dll src-tauri/target/portable/ }
+      - run: npm run build:installer
+      - name: Stage candidates without publishing
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          RELEASE_NOTES: ${{ inputs.notes || github.event.head_commit.message }}
+        run: |
+          $setup = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe
+          python -X utf8 scripts/package.py src-tauri/target/portable $setup.FullName
+      - name: Verify extracted package and user preferences
+        run: python -X utf8 tests/portable_windows.py
+      - name: Install, reinstall and uninstall in disposable VM
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem src-tauri/target/distribution/assets/*-setup.exe
+          ./tests/install_windows.ps1 -Setup $setup.FullName
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Foliette-windows-x64
+          path: src-tauri/target/distribution/assets/
+          if-no-files-found: error

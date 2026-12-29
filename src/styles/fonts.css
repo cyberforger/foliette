@@ -1,0 +1,6 @@
+:root {
+  --interface:
+    "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --reading: var(--interface);
+  --mono: Consolas, monospace;
+}

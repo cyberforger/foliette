@@ -1,0 +1,25 @@
+[package]
+name = "foliette"
+version = "0.4.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.88"
+
+[dependencies]
+windows = { version = "0.61", features = ["Win32_System_Com", "Win32_UI_Shell", "Win32_UI_Shell_Common"] }
+notify = "8"
+serde_json = '1'
+tauri = { version = "2", features = [] }
+base64 = "0.22"
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Security", "Win32_UI_Controls_Dialogs", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+tauri-plugin-updater = { version = "=2.9.0", optional = true, default-features = false, features = ["rustls-tls"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+rehearsal = ["installed"]
+installed = ["dep:tauri-plugin-updater"]
+custom-protocol = ["tauri/custom-protocol"]
+
