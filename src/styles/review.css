@@ -388,7 +388,7 @@ main output {
   color: var(--muted);
   font-size: 11px;
   gap: 2px;
-  font-weight: 450;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .comment-nav button {
@@ -426,7 +426,7 @@ main output {
   font-size: 13px;
   color: var(--muted);
   padding: 4px 5px;
-  font-weight: 450;
+  font-weight: 500;
 }
 .review-modes button[aria-pressed="true"],
 .excerpt-filter button[aria-pressed="true"]:first-child {

@@ -176,6 +176,26 @@ function App() {
   }, []);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [maximized, setMaximized] = useState(false);
+  useEffect(() => {
+    const win = desktop;
+    if (!win) return;
+    let alive = true;
+    const sync = () => {
+      void win
+        .isMaximized()
+        .then((v) => {
+          if (alive) setMaximized(v);
+        })
+        .catch(() => {});
+    };
+    sync();
+    const stop = win.onResized(sync);
+    return () => {
+      alive = false;
+      void stop.then((fn) => fn());
+    };
+  }, []);
   const guard = useRef<false | "draft" | "saving">(false);
   const [review, setReview] = useState<{
     root: HTMLElement;
@@ -930,6 +950,8 @@ function App() {
       data-files={showFiles}
       data-drawer={drawer && showOutline}
       data-rail={!narrow && (showOutline || showFiles)}
+      data-desktop={Boolean(desktop)}
+      data-maximized={maximized}
       style={
         {
           "--file-width": width + "px",

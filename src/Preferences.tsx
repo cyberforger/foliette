@@ -25,13 +25,13 @@ const key = "foliette.preferences";
 const readingDefaults = {
   size: 16,
   height: 1.8,
-  spacing: 0.015,
+  spacing: 0,
   gap: 0.95,
   measure: "42em",
   justify: false,
-  latin: "Segoe UI",
+  latin: "Inter",
   cjk: "Microsoft YaHei",
-  mono: "Consolas",
+  mono: "JetBrains Mono",
 };
 const appearanceDefaults = { theme: "system", css: "" };
 const annotationDefaults = {
@@ -122,11 +122,18 @@ export function usePreferences(article: {
     apply();
     media.addEventListener("change", apply);
     const font = (s: string) => JSON.stringify(s.trim());
+    const cjk =
+      prefs.cjk.trim() === "Microsoft YaHei"
+        ? "var(--cjk-reading)"
+        : font(prefs.cjk);
     root.style.setProperty(
       "--reading",
-      font(prefs.latin) + "," + font(prefs.cjk) + ",sans-serif",
+      font(prefs.latin) + "," + cjk + ",sans-serif",
     );
-    root.style.setProperty("--mono", font(prefs.mono) + ",monospace");
+    root.style.setProperty(
+      "--mono",
+      font(prefs.mono) + ',"Cascadia Mono",Consolas,monospace',
+    );
     root.style.setProperty("--reading-size", prefs.size + "px");
     root.style.setProperty("--line-height", String(prefs.height));
     root.style.setProperty("--tracking", prefs.spacing + "em");

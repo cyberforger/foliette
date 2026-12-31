@@ -65,7 +65,7 @@
 }
 .files-list button {
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .files-list button:focus-visible {
   outline: 2px solid var(--ui-focus, var(--accent));
@@ -84,7 +84,7 @@
 .files-list button.active {
   background: var(--active);
   color: var(--ink);
-  font-weight: 550;
+  font-weight: 600;
 }
 .files-list .active svg {
   color: var(--accent);

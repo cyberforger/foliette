@@ -6,6 +6,7 @@ body {
   margin: 0;
   background: var(--shell);
   font: 13px var(--interface);
+  font-optical-sizing: auto;
   color: var(--ink);
 }
 .app {
@@ -86,7 +87,7 @@ header .close:hover {
     0 1px 4px #0000000d,
     0 0 0 1px #00000006;
   color: var(--ink);
-  font-weight: 550;
+  font-weight: 600;
   font-size: 12px;
   padding: 0 12px;
   height: 27px;
@@ -138,7 +139,7 @@ aside button {
   color: var(--muted);
 }
 aside button.active {
-  font-weight: 550;
+  font-weight: 600;
   color: var(--ink);
   background: var(--active);
 }
@@ -170,7 +171,7 @@ section svg:nth-of-type(2) {
   color: #aaa;
 }
 section b {
-  font-weight: 550;
+  font-weight: 600;
   color: var(--ink);
 }
 .welcome {

@@ -5,9 +5,10 @@
   --surface: #fff;
   --ink: #212227;
   --text: #38393e;
-  --muted: #676973;
-  --line: #ebebee;
-  --edge: #e4e4e7;
+  --muted: #5f626e;
+  --line: #e7e7ec;
+  --edge: #dcdce2;
+  --window-edge: #c9cad3;
   --active: #e6e6ea;
   --accent: #535db9;
   --subtle: #f7f7f9;
@@ -23,6 +24,7 @@
   --measure: 42em;
 }
 :root[data-theme="dark"] {
+  --window-edge: #32343e;
   --scroll-thumb: #abb0c954;
   --lift: 0 1px 3px #0002, 0 10px 32px #0004;
 }

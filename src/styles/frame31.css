@@ -61,7 +61,7 @@ header .tabs {
 }
 header .doc-tab {
   height: 32px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 header .doc-tab:only-child {
   flex: 0 1 auto;
@@ -347,7 +347,7 @@ main > section[hidden] {
     border-radius: 0;
     border: 0;
     border-bottom: 1px solid var(--edge);
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 20px;
   }
   .app main .docked .review-list [data-card] small {
@@ -361,7 +361,7 @@ main > section[hidden] {
     white-space: normal;
     border: 0;
     line-height: 20px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
   .app main .docked .review-list [data-card] .comment-body {
     margin: 0;
@@ -448,7 +448,7 @@ main > section[hidden] {
 }
 @container reading-pane (width < 890px) {
   .app main .docked .review-filter > button {
-    font-size: 11.5px;
+    font-size: 12px;
     padding-inline: 1px;
   }
   .app main .docked .review-title .comment-nav button {
@@ -460,4 +460,13 @@ main > section[hidden] {
   .app main .docked:not(.folded) .review-title .review-modes {
     margin-left: 68px;
   }
+}
+/* Give restored borderless windows a crisp 1px edge on Windows 10 where DWM omits Win11 borders. */
+.app[data-desktop="true"]:not([data-maximized="true"]):not(.focus)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: inset 0 0 0 1px var(--window-edge);
 }

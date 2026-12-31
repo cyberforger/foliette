@@ -291,7 +291,7 @@ main .docked .review-list [data-card][data-current] {
 .docked .comment-nav button {
   height: 44px;
   gap: 3px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted);
   padding: 0 8px;
   white-space: nowrap;

@@ -53,7 +53,7 @@
 .settings button[aria-pressed="true"]:not(.dot) {
   background: var(--active);
   color: var(--ink);
-  font-weight: 550;
+  font-weight: 600;
 }
 .pref-body {
   padding: 20px 26px 30px;
@@ -419,18 +419,18 @@
   text-align: left;
   color: var(--text);
   background: var(--subtle);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .settings .css-pick:hover {
   border-color: var(--accent);
 }
 .settings .reset {
   margin: 22px 0 0 -8px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .recent-settings summary {
   padding: 14px 0;
-  font-weight: 550;
+  font-weight: 600;
 }
 .settings .keys {
   min-height: 38px;

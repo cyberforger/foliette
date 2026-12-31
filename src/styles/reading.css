@@ -20,7 +20,7 @@ article {
 .prose :is(h1, h2, h3, h4, h5, h6) {
   color: var(--ink);
   line-height: 1.4;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin: 1.45em 0 0.55em;
   /* Keep the landing inset inside the 1.45em gap, even for small headings. */
@@ -213,7 +213,7 @@ article {
 }
 .prose summary {
   cursor: pointer;
-  font-weight: 550;
+  font-weight: 600;
   margin-bottom: 0.6em;
 }
 .prose details {
@@ -319,7 +319,7 @@ article {
 .prose pre {
   padding: 14px 17px;
   overflow: auto;
-  font-size: 13.5px;
+  font-size: 14px;
   border-radius: 8px;
   white-space: pre;
 }
@@ -343,7 +343,7 @@ article {
   padding: 7px 9px 0 var(--code-inset);
   user-select: none;
   gap: 8px;
-  font: 550 12px/1.4 var(--interface);
+  font: 500 12px/1.4 var(--interface);
   color: var(--code-label);
 }
 .code-block-lang {

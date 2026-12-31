@@ -20,7 +20,7 @@
 .outline-row.active {
   background: var(--active);
   color: var(--ink);
-  font-weight: 550;
+  font-weight: 600;
 }
 .outline-row button {
   color: inherit;
