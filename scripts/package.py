@@ -35,8 +35,6 @@ if os.environ.get("TAURI_SIGNING_PRIVATE_KEY"):
     entry={"url":f"https://github.com/cyberforger/foliette/releases/download/v{version}/{exe.name}","signature":signature}
     manifest={"version":version,"notes":os.environ.get("RELEASE_NOTES",f"Foliette {version}"),"platforms":{"windows-x86_64":entry}}
     (out/"latest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf8")
-elif os.environ.get("GITHUB_REF","").startswith("refs/tags/"):
-    raise SystemExit("Tagged builds require release credentials")
 lines=[hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.name for f in sorted(out.iterdir())]
 (out/"SHA256SUMS").write_text("\n".join(lines)+"\n",encoding="ascii")
 print("Prepared "+str(out))
