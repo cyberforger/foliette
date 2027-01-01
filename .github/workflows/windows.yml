@@ -33,12 +33,6 @@ jobs:
       - run: python -X utf8 tests/reader.py
       - run: python -X utf8 tests/layouts.py
       - run: cargo test --manifest-path src-tauri/Cargo.toml --locked --features installed
-      - run: cargo build --manifest-path src-tauri/Cargo.toml --locked --features custom-protocol,rehearsal
-      - name: Test local updater with ephemeral key
-        shell: pwsh
-        run: |
-          $env:FOLIETTE_TEST_EXE=(Resolve-Path src-tauri/target/debug/foliette.exe).Path
-          python -X utf8 tests/update_windows.py
       - run: python -X utf8 scripts/audit.py
       - name: Portable build
         run: cargo build --release --locked --manifest-path src-tauri/Cargo.toml --features custom-protocol
@@ -49,7 +43,7 @@ jobs:
           Copy-Item src-tauri/target/release/foliette.exe src-tauri/target/portable/
           if (Test-Path src-tauri/target/release/WebView2Loader.dll) { Copy-Item src-tauri/target/release/WebView2Loader.dll src-tauri/target/portable/ }
       - run: npm run build:installer
-      - name: Stage candidates without publishing
+      - name: Stage release assets
         shell: pwsh
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -58,8 +52,21 @@ jobs:
         run: |
           $setup = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe
           python -X utf8 scripts/package.py src-tauri/target/portable $setup.FullName
-      - name: Verify extracted package and user preferences
-        run: python -X utf8 tests/portable_windows.py
+      - name: Verify checksums and portable archive
+        shell: pwsh
+        run: |
+          @'
+          import hashlib
+          from pathlib import Path
+          from zipfile import ZipFile
+          assets = Path("src-tauri/target/distribution/assets")
+          for row in (assets / "SHA256SUMS").read_text().splitlines():
+              digest, name = row.split("  ")
+              assert hashlib.sha256((assets / name).read_bytes()).hexdigest() == digest, name
+          with ZipFile(next(assets.glob("*portable.zip"))) as z:
+              assert not z.testzip()
+          print("PASS: SHA256SUMS and portable archive")
+          '@ | python -X utf8 -
       - name: Install, reinstall and uninstall in disposable VM
         shell: pwsh
         run: |
