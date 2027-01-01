@@ -234,6 +234,7 @@ function App() {
   }, []);
   // A deliberate comment jump owns the outline only at its settled scroll offset.
   const locatedSection = useRef<{ top: number; index: number }>();
+  const skipRestore = useRef(false);
   const reflectSource = useCallback(
     (range: Range | null) => {
       const viewport = article.current;
@@ -301,7 +302,8 @@ function App() {
         return;
       if (viewport.clientWidth !== oldWidth) {
         oldWidth = viewport.clientWidth;
-        restore();
+        if (skipRestore.current) skipRestore.current = false;
+        else restore();
       }
       track();
     });
@@ -343,7 +345,12 @@ function App() {
     if (remember) record(snapshot());
     for (let n: HTMLElement | null = el; n; n = n.parentElement)
       if (n instanceof HTMLDetailsElement) n.open = true;
-    if (overlayRef.current) flushSync(dismissRail);
+    if (overlayRef.current) {
+      const before = article.current?.clientWidth;
+      flushSync(dismissRail);
+      if (article.current && article.current.clientWidth !== before)
+        skipRestore.current = true;
+    }
     el.scrollIntoView({
       behavior:
         remember && !matchMedia("(prefers-reduced-motion:reduce)").matches
