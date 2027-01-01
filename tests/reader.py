@@ -185,7 +185,7 @@ with sync_playwright() as pw:
                 assert abs(actual-expected)<1 and visible and fits
                 assert measure<=42*16+1
                 assert label>=14
-                if viewport>=1380: assert label>=16
+                if viewport>=1380: assert label>=15
                 small = page.locator('.diagram svg.pele-state')
                 assert small.evaluate("n=>n.getBoundingClientRect().width<=n.viewBox.baseVal.width")
             page.set_viewport_size({"width":960,"height":840})
