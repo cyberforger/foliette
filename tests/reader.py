@@ -189,6 +189,7 @@ with sync_playwright() as pw:
                 small = page.locator('.diagram svg.pele-state')
                 assert small.evaluate("n=>n.getBoundingClientRect().width<=n.viewBox.baseVal.width")
             page.set_viewport_size({"width":960,"height":840})
+            page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
             if not page.locator("aside").is_visible():
                 page.locator("header .toggle-outline").click()
                 page.locator("aside").wait_for()
@@ -223,6 +224,7 @@ with sync_playwright() as pw:
             page.locator("dialog").wait_for(state="detached")
             assert article.evaluate("n=>n.scrollTop")==scroll
             page.set_viewport_size({"width":width,"height":840})
+            page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
         if not page.locator("aside").is_visible():
             page.locator("header .toggle-outline").click()
             page.locator("aside").wait_for()
